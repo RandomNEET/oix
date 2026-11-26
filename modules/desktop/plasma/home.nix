@@ -16,16 +16,14 @@
     )
   ];
 
-  config = {
-    programs.plasma = {
-      enable = true;
-      configFile = {
-        kwinrc.Plugins.krohnkiteEnabled = true;
-      };
+  programs.plasma = {
+    enable = true;
+    configFile = {
+      kwinrc.Plugins.krohnkiteEnabled = true;
     };
-    home.packages = with pkgs; [ kdePackages.krohnkite ];
-  }
-  // lib.optionalAttrs (osConfig.oix.appearance.themes.enable or false) {
-    stylix.targets.kde.enable = true;
   };
+  home.packages = with pkgs; [ kdePackages.krohnkite ];
+}
+// lib.optionalAttrs (osConfig.oix.appearance.themes.enable or false) {
+  stylix.targets.kde.enable = true;
 }

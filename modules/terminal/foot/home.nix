@@ -5,28 +5,25 @@
   ...
 }:
 {
-  config = {
-    programs.foot = {
-      enable = true;
-      settings = {
-        mouse = {
-          hide-when-typing = "yes";
-        };
-        key-bindings = {
-          scrollback-up-half-page = "Control+Shift+k";
-          scrollback-down-half-page = "Control+Shift+j";
-        };
+  programs.foot = {
+    enable = true;
+    settings = {
+      mouse = {
+        hide-when-typing = "yes";
       };
-      server.enable = true;
+      key-bindings = {
+        scrollback-up-half-page = "Control+Shift+k";
+        scrollback-down-half-page = "Control+Shift+j";
+      };
     };
-    systemd.user.services.foot.Service.Environment = lib.mkIf (
-      config.programs.foot.server.enable && config.programs.tmux.secureSocket
-    ) "TMUX_TMPDIR=%t";
-  }
-  // {
-    oix.defaults.terminal = lib.mkDefault "foot";
-  }
-  // lib.optionalAttrs (osConfig.oix.appearance.themes.enable or false) {
-    stylix.targets.foot.enable = true;
+    server.enable = true;
   };
+  systemd.user.services.foot.Service.Environment = lib.mkIf (
+    config.programs.foot.server.enable && config.programs.tmux.secureSocket
+  ) "TMUX_TMPDIR=%t";
+
+  oix.defaults.terminal = lib.mkDefault "foot";
+}
+// lib.optionalAttrs (osConfig.oix.appearance.themes.enable or false) {
+  stylix.targets.foot.enable = true;
 }
