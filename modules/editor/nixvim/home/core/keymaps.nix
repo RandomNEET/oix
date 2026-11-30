@@ -74,6 +74,32 @@
         };
       }
 
+      # Line start/end
+      {
+        mode = [
+          "n"
+          "x"
+          "o"
+        ];
+        key = "gh";
+        action = "0";
+        options = {
+          desc = "Go to Line Start";
+        };
+      }
+      {
+        mode = [
+          "n"
+          "x"
+          "o"
+        ];
+        key = "gl";
+        action = "$";
+        options = {
+          desc = "Go to Line End";
+        };
+      }
+
       # Window navigation (Ctrl + hjkl)
       {
         mode = "n";
