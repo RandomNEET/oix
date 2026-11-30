@@ -1,7 +1,7 @@
-{ pkgs }:
+{ pkgs, basePackages }:
 pkgs.mkShell {
+  packages = basePackages;
   nativeBuildInputs = with pkgs; [
-    gcc
     gnumake
     cmake
     gdb

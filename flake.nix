@@ -356,7 +356,7 @@
             overlays = import ./overlays { inherit inputs mylib; };
           };
         in
-        import ./shells { inherit pkgs; };
+        import ./dev-shells { inherit pkgs; };
 
       mkFormatter = system: (mkTreefmtEval system).config.build.wrapper;
 
