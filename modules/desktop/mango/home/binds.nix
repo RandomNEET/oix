@@ -10,7 +10,7 @@ let
   termInfo = import ../../shared/scripts/terminal.nix { inherit config; };
   terminal = termInfo.exe;
   fileManager = "${fileManagerExe} ${config.oix.defaults.fileManager}";
-  editor = "${terminal} ${termInfo.classFlag} editor -e ${config.oix.defaults.editor}";
+  editor = "${terminal} ${termInfo.classArg "terminal.editor"} -e ${config.oix.defaults.editor}";
   browser = config.oix.defaults.browser;
 in
 {

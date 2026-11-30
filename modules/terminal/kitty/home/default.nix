@@ -32,11 +32,11 @@
       "kitty_mod+home" = "scroll_home";
       "kitty_mod+end" = "scroll_end";
       "kitty_mod+/" = "search_scrollback";
-      "kitty_mod+h" = "show_scrollback";
+      "kitty_mod+s" = "show_scrollback";
       "kitty_mod+equal" = "change_font_size all +2.0";
       "kitty_mod+minus" = "change_font_size all -2.0";
-      "kitty_mod+backspace" = "change_font_size all 0";
-      "kitty_mod+e" = "open_url_with_hints";
+      "kitty_mod+0" = "change_font_size all 0";
+      "kitty_mod+u" = "open_url_with_hints";
     };
   };
   xdg.configFile = {

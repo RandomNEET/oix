@@ -1,7 +1,7 @@
 { config, pkgs }:
 let
   terminal = import ./terminal.nix { inherit config; };
-  args = ''${terminal.classFlag} "fileManager"'';
+  args = terminal.classArg "terminal.fileManager";
 in
 pkgs.writeShellScriptBin "file-manager" ''
   case "$1" in

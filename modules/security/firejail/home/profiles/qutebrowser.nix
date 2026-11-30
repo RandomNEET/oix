@@ -9,10 +9,12 @@
 let
   local = pkgs.writeText "firejail-qutebrowser-local" ''
     # config
+    noblacklist ''${HOME}/.config/ghostty
     noblacklist ''${HOME}/.config/kitty
     noblacklist ''${HOME}/.config/foot
     noblacklist ''${HOME}/.config/nvim
     noblacklist ''${HOME}/.config/helix
+    whitelist ''${HOME}/.config/ghostty
     whitelist ''${HOME}/.config/kitty
     whitelist ''${HOME}/.config/foot
     whitelist ''${HOME}/.config/nvim
@@ -22,6 +24,7 @@ let
     env TZ=Asia/Shanghai
 
     # terminal
+    noblacklist ''${PATH}/ghostty
     noblacklist ''${PATH}/kitty
     noblacklist ''${PATH}/foot
     noblacklist ''${PATH}/footclient

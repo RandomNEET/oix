@@ -35,6 +35,7 @@
     ../../modules/file-manager/yazi
 
     ../../modules/terminal/foot
+    ../../modules/terminal/ghostty
     ../../modules/terminal/kitty
 
     ../../modules/browser/qutebrowser

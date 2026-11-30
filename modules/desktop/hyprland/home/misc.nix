@@ -53,7 +53,7 @@
       disable_hyprland_logo = true;
       mouse_move_focuses_monitor = true;
       enable_swallow = true;
-      swallow_regex = "^(kitty|foot|footclient)$";
+      swallow_regex = "^(com\\.mitchellh\\.ghostty|kitty|foot|footclient)$";
       vrr = 3; # enable variable refresh rate (0=off, 1=on, 2=fullscreen only, 3=fullscreen with video or game content type)
     };
 

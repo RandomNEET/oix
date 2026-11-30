@@ -31,6 +31,10 @@ in
       message = "oix.defaults.fileManager is set to 'thunar', but modules/file-manager/thunar is not imported.";
     }
     {
+      assertion = cfg.terminal != "ghostty" || config.programs.ghostty.enable;
+      message = "oix.defaults.terminal is set to 'ghostty', but modules/terminal/ghostty is not imported.";
+    }
+    {
       assertion = cfg.terminal != "kitty" || config.programs.kitty.enable;
       message = "oix.defaults.terminal is set to 'kitty', but modules/terminal/kitty is not imported.";
     }

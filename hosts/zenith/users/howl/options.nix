@@ -9,7 +9,7 @@ rec {
     defaults = {
       editor = "nvim";
       fileManager = "yazi";
-      terminal = "kitty";
+      terminal = "ghostty";
       browser = "qutebrowser";
     };
     desktop = {

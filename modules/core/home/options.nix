@@ -27,6 +27,7 @@ in
     terminal = mkOption {
       type = types.nullOr (
         types.enum [
+          "ghostty"
           "kitty"
           "foot"
         ]

@@ -83,6 +83,7 @@ in
         bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
       '';
       plugins = with pkgs.tmuxPlugins; [
+        fzf-tmux-url
         {
           plugin = vim-tmux-navigator;
           extraConfig = ''

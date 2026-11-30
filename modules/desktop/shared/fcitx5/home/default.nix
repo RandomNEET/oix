@@ -56,6 +56,7 @@
           rime.globalSection = {
             SwitchInputMethodBehavior = "Commit raw input";
           };
+          unicode.sections.DirectUnicodeMode = { };
         };
       };
     };

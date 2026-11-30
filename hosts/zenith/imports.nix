@@ -31,7 +31,7 @@
 
     ../../modules/file-manager/yazi
 
-    ../../modules/terminal/kitty
+    ../../modules/terminal/ghostty
 
     ../../modules/browser/qutebrowser
     ../../modules/browser/chromium

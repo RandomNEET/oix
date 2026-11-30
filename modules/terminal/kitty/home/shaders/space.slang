@@ -1,4 +1,6 @@
 #language slang 2026
+// Source: https://github.com/omerxx/dotfiles/blob/master/ghostty/shaders/space.glsl
+
 import kitty_custom_shader_types;
 
 static const int LAYERS = 3;

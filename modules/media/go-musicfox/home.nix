@@ -34,7 +34,10 @@ in
               show = true;
               showTranslation = true;
               cover = {
-                show = builtins.elem config.oix.defaults.terminal [ "kitty" ];
+                show = builtins.elem config.oix.defaults.terminal [
+                  "ghostty"
+                  "kitty"
+                ];
                 tmuxPassthrough = config.programs.tmux.enable;
               };
             };

@@ -70,14 +70,14 @@ in
     terminal-exec = {
       enable = true;
       settings = {
-        default = [ "${config.oix.defaults.terminal}.desktop" ];
+        default = [ terminal.desktop ];
       };
     };
     configFile."xdg-desktop-portal-termfilechooser/config".text = ''
       [filechooser]
       cmd=${config.oix.defaults.fileManager}-wrapper.sh
       default_dir=$HOME
-      env=TERMCMD='${terminal.exe} ${terminal.classFlag} "terminal filechooser"'
+      env=TERMCMD='${terminal.exe} ${terminal.classArg "terminal.filechooser"}'
       open_mode=suggested
       save_mode=suggested
     '';

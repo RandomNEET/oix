@@ -34,19 +34,19 @@
     }
     {
       match = {
-        class = "^(kitty|foot|footclient)$";
+        class = "^(com\\.mitchellh\\.ghostty|kitty|foot|footclient)$";
       };
       opacity = "0.80 0.80";
     }
     {
       match = {
-        class = "^(editor)$";
+        class = "^(terminal\\.editor)$";
       };
       opacity = "0.80 0.80";
     }
     {
       match = {
-        class = "^(fileManager)$";
+        class = "^(terminal\\.fileManager)$";
       };
       opacity = "0.80 0.80";
     }
@@ -70,7 +70,7 @@
     }
     {
       match = {
-        class = "^(terminal filechooser)$";
+        class = "^(terminal\\.filechooser)$";
       };
       opacity = "0.80 0.80";
       float = true;

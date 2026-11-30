@@ -24,15 +24,18 @@ let
     noblacklist ''${HOME}/.config/helix
     noblacklist ''${HOME}/.config/bat
     noblacklist ''${HOME}/.config/isyncrc
+    noblacklist ''${HOME}/.config/ghostty
     noblacklist ''${HOME}/.config/kitty
     noblacklist ''${HOME}/.config/foot
+    noblacklist ''${PATH}/ghostty
+    noblacklist ''${PATH}/kitty
     noblacklist ''${PATH}/foot
     noblacklist ''${PATH}/footclient
-    noblacklist ''${PATH}/kitty
     whitelist ''${HOME}/.config/nvim
     whitelist ''${HOME}/.config/helix
     whitelist ''${HOME}/.config/bat
     whitelist ''${HOME}/.config/isyncrc
+    whitelist ''${HOME}/.config/ghostty
     whitelist ''${HOME}/.config/kitty
     whitelist ''${HOME}/.config/foot
 

@@ -12,8 +12,20 @@
         hide-when-typing = "yes";
       };
       key-bindings = {
-        scrollback-up-half-page = "Control+Shift+k";
-        scrollback-down-half-page = "Control+Shift+j";
+        clipboard-copy = "Control+Shift+c";
+        clipboard-paste = "Control+Shift+v";
+        scrollback-up-line = "Control+Shift+Up Control+Shift+k";
+        scrollback-down-line = "Control+Shift+Down Control+Shift+j";
+        scrollback-up-page = "Control+Shift+Page_Up";
+        scrollback-down-page = "Control+Shift+Page_Down";
+        scrollback-home = "Control+Shift+Home";
+        scrollback-end = "Control+Shift+End";
+        search-start = "Control+Shift+slash";
+        font-increase = "Control+Shift+equal";
+        font-decrease = "Control+Shift+minus";
+        font-reset = "Control+Shift+0";
+        show-urls-launch = "Control+Shift+u";
+        unicode-input = "none";
       };
     };
     server.enable = true;
