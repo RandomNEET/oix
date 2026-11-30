@@ -9,11 +9,11 @@
 }:
 let
   inherit (lib) optionalString;
+  resurrectDir = "${config.xdg.stateHome}/tmux/resurrect";
+  resurrectCmdFix = import ./scripts/resurrect-cmd-fix.nix { inherit pkgs resurrectDir; };
   themesEnabled = osConfig.oix.appearance.themes.enable or false;
   colors = config.lib.stylix.colors.withHashtag;
   primaryColor = mylib.theme.getThemePrimaryColor colors config.stylix.base16Scheme;
-  resurrectDir = "${config.xdg.stateHome}/tmux/resurrect";
-  resurrectCmdFix = import ./scripts/resurrect-cmd-fix.nix { inherit pkgs resurrectDir; };
 in
 {
   programs = {
@@ -81,6 +81,35 @@ in
         bind-key [ copy-mode
         bind-key -T copy-mode-vi v send-keys -X begin-selection
         bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+      ''
+      + optionalString themesEnabled ''
+        # Theme
+        set -g status-style "fg=${colors.base05},bg=${colors.base00}"
+        set -wg window-status-style "fg=${colors.base05},bg=${colors.base00}"
+        set -wg window-status-current-style "fg=${primaryColor},bg=${colors.base00}"
+        set -wg window-status-activity-style "fg=${colors.base05},bg=${colors.base00}"
+        set -wg window-status-bell-style "fg=${colors.base00},bg=${colors.base08}"
+
+        set -g pane-border-style "fg=${colors.base01}"
+        set -g pane-active-border-style "fg=${primaryColor}"
+        set -g display-panes-colour "${colors.base03}"
+        set -g display-panes-active-colour "${primaryColor}"
+
+        set -g message-style "fg=${colors.base05},bg=${colors.base01}"
+        set -g message-command-style "fg=${colors.base05},bg=${colors.base01}"
+        set -wg clock-mode-colour "${colors.base0D}"
+
+        set -wg mode-style "fg=${colors.base05},bg=${colors.base02}"
+        set -wg copy-mode-match-style "fg=${colors.base0A},bg=${colors.base02}"
+        set -wg copy-mode-current-match-style "fg=${colors.base00},bg=${colors.base0A},bold"
+        set -wg copy-mode-mark-style "fg=${colors.base00},bg=${colors.base0E}"
+
+        set -g popup-style "fg=${colors.base05},bg=${colors.base00}"
+        set -g popup-border-style "fg=${primaryColor},bg=${colors.base00}"
+
+        set -g menu-style "fg=${colors.base05},bg=${colors.base00}"
+        set -g menu-selected-style "fg=${primaryColor},bg=${colors.base02},bold"
+        set -g menu-border-style "fg=${primaryColor},bg=${colors.base00}"
       '';
       plugins = with pkgs.tmuxPlugins; [
         fzf-tmux-url
@@ -139,8 +168,10 @@ in
           '';
         }
       ];
+
       tmuxinator.enable = true;
     };
+
     sesh = {
       enable = true;
       enableTmuxIntegration = true;
@@ -182,24 +213,3 @@ in
     txl = "tmuxinator list";
   };
 }
-# // lib.optionalAttrs (osConfig.oix.appearance.themes.enable or false) {
-#   stylix.targets.tmux.enable = true;
-# }
-
-# TEMPFIX: BEGIN tmux popup colors.
-# Explicitly theme popups until Stylix provides matching popup styles.
-# Remove this entire marked block and uncomment the original block above once
-# the locked Stylix input styles popups correctly.
-# Upstream: https://github.com/nix-community/stylix/tree/master/modules/tmux
-// lib.optionalAttrs (osConfig.oix.appearance.themes.enable or false) {
-  stylix.targets.tmux.enable = true;
-  imports = [
-    {
-      programs.tmux.extraConfig = lib.mkAfter ''
-        set -g popup-style "bg=${colors.base00},fg=${colors.base05}"
-        set -g popup-border-style "bg=${colors.base00},fg=${primaryColor}"
-      '';
-    }
-  ];
-}
-# TEMPFIX: END tmux popup colors.
