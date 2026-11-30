@@ -56,6 +56,7 @@
           rime.globalSection = {
             SwitchInputMethodBehavior = "Commit raw input";
           };
+          quickphrase.sections.TriggerKey."0" = "Control+Shift+Q";
           unicode.sections.DirectUnicodeMode = { };
         };
       };
