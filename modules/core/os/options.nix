@@ -58,7 +58,7 @@ in
       };
       stateVersion = mkOption {
         type = types.str;
-        default = "26.05";
+        default = "26.11";
         description = ''
           This option defines the first version of NixOS (and Home Manager) you have installed on this particular machine,
           and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.

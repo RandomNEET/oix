@@ -4,6 +4,6 @@
   systemBuilder = "nixos-raspberrypi";
   channel = "unstable";
   allowUnfree = true;
-  stateVersion = "26.11";
+  stateVersion = "27.05";
   flake = "/home/howl/oix";
 }

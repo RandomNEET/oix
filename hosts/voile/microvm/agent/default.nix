@@ -22,6 +22,7 @@
           meta = import ../../meta.nix // {
             hostname = "voile-agent";
             channel = "unstable";
+            stateVersion = "27.05";
           };
         };
       };
