@@ -71,8 +71,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix-stable = {
-      # TODO: Switch to release-26.11 once available
-      url = "github:nix-community/stylix";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
