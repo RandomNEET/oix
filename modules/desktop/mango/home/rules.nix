@@ -8,6 +8,7 @@
     "focused_opacity:0.8,unfocused_opacity:0.8,app_id:^(com\\.mitchellh\\.ghostty|kitty|foot|footclient)$"
     "focused_opacity:0.8,unfocused_opacity:0.8,app_id:^(terminal\\.editor)$"
     "focused_opacity:0.8,unfocused_opacity:0.8,app_id:^(terminal\\.fileManager)$"
+    "focused_opacity:0.8,unfocused_opacity:0.8,app_id:^(terminal\\.browser)$"
     "focused_opacity:0.8,unfocused_opacity:0.8,app_id:^(code)$"
     "focused_opacity:0.8,unfocused_opacity:0.8,app_id:^([Ss]potify)$"
     "focused_opacity:0.8,unfocused_opacity:0.8,app_id:^([Ss]team)$"

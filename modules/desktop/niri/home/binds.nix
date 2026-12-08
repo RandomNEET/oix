@@ -2,16 +2,14 @@
   osConfig,
   config,
   lib,
-  fileManagerExe,
   autoclicker,
 }:
 let
   inherit (lib) optionalAttrs;
-  termInfo = import ../../shared/scripts/terminal.nix { inherit config; };
-  terminal = termInfo.exe;
-  fileManager = "${fileManagerExe} ${config.oix.defaults.fileManager}";
-  editor = "${terminal} ${termInfo.classArg "terminal.editor"} -e ${config.oix.defaults.editor}";
-  browser = config.oix.defaults.browser;
+  terminal = config.oix.defaults.resolved.terminal.exe;
+  editor = config.oix.defaults.resolved.editor.launch;
+  fileManager = config.oix.defaults.resolved.fileManager.launch;
+  browser = config.oix.defaults.resolved.browser.launch;
 in
 {
   "Mod+Shift+Slash" = {
@@ -25,15 +23,6 @@ in
 
   "Mod+Return" = {
     spawn = terminal;
-  };
-  "Mod+F" = {
-    spawn-sh = fileManager;
-  };
-  "Mod+E" = {
-    spawn-sh = editor;
-  };
-  "Mod+B" = {
-    spawn = browser;
   };
 
   "Mod+Space" = {
@@ -378,6 +367,21 @@ in
   };
   "Mod+Ctrl+Print" = {
     spawn-sh = "touch /tmp/noctalia-screenshot-ocr && noctalia msg screenshot-region";
+  };
+}
+// optionalAttrs (fileManager != null) {
+  "Mod+F" = {
+    spawn-sh = fileManager;
+  };
+}
+// optionalAttrs (editor != null) {
+  "Mod+E" = {
+    spawn-sh = editor;
+  };
+}
+// optionalAttrs (browser != null) {
+  "Mod+B" = {
+    spawn-sh = browser;
   };
 }
 // optionalAttrs config.programs.tmux.enable {

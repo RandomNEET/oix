@@ -6,11 +6,8 @@
 }:
 let
   inherit (lib) optional optionalAttrs;
-  terminal = import ../scripts/terminal.nix { inherit config; };
-  useTermFileChooser = builtins.elem config.oix.defaults.fileManager [
-    "yazi"
-    "superfile"
-  ];
+  terminal = config.oix.defaults.resolved.terminal;
+  useTermFileChooser = config.oix.defaults.resolved.fileManager.isTerminal;
 in
 {
   xdg = {

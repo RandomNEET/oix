@@ -16,6 +16,8 @@ in
   };
 
   home.file.".config/Code/User/vscode-neovim.lua".source = ./vscode-neovim.lua;
+
+  oix.defaults.editor = lib.mkDefault "vscode";
 }
 // lib.optionalAttrs (osConfig.oix.appearance.themes.enable or false) {
   stylix.targets.vscode = {

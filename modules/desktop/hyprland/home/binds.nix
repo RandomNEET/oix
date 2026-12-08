@@ -2,7 +2,6 @@
   osConfig,
   config,
   lib,
-  fileManagerExe,
   autoclicker,
   gamespace,
 }:
@@ -47,11 +46,10 @@ let
     ];
   };
 
-  termInfo = import ../../shared/scripts/terminal.nix { inherit config; };
-  terminal = termInfo.exe;
-  fileManager = "${fileManagerExe} ${config.oix.defaults.fileManager}";
-  editor = "${terminal} ${termInfo.classArg "terminal.editor"} -e ${config.oix.defaults.editor}";
-  browser = config.oix.defaults.browser;
+  terminal = config.oix.defaults.resolved.terminal.exe;
+  editor = config.oix.defaults.resolved.editor.launch;
+  fileManager = config.oix.defaults.resolved.fileManager.launch;
+  browser = config.oix.defaults.resolved.browser.launch;
 in
 {
   bind = [
@@ -71,9 +69,6 @@ in
 
     # Applications/Programs
     (mkBind "SUPER + Return" ''hl.dsp.exec_cmd("${terminal}")'')
-    (mkBind "SUPER + F" ''hl.dsp.exec_cmd("${fileManager}")'')
-    (mkBind "SUPER + E" ''hl.dsp.exec_cmd("${editor}")'')
-    (mkBind "SUPER + B" ''hl.dsp.exec_cmd("${browser}")'')
     (mkBind "SUPER + SPACE" ''hl.dsp.exec_cmd("noctalia msg panel-toggle launcher")'')
     (mkBind "SUPER + V" ''hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard")'')
     (mkBind "SUPER + SHIFT + A" ''hl.dsp.exec_cmd("noctalia msg panel-toggle control-center")'')
@@ -193,6 +188,9 @@ in
       ]
     ) 10
   ))
+  ++ optional (fileManager != null) (mkBind "SUPER + F" ''hl.dsp.exec_cmd("${fileManager}")'')
+  ++ optional (editor != null) (mkBind "SUPER + E" ''hl.dsp.exec_cmd("${editor}")'')
+  ++ optional (browser != null) (mkBind "SUPER + B" ''hl.dsp.exec_cmd("${browser}")'')
   ++ optional config.programs.tmux.enable (
     mkBind "SUPER + T" ''hl.dsp.exec_cmd("${terminal} -e tmux")''
   )

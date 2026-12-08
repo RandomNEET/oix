@@ -81,6 +81,11 @@
       }
       {
         match._props = {
+          app-id = "^(terminal\\.browser)$";
+        };
+      }
+      {
+        match._props = {
           app-id = "^(code)$";
         };
       }

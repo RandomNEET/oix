@@ -9,6 +9,7 @@ in
         types.enum [
           "nvim"
           "helix"
+          "vscode"
         ]
       );
       default = null;
@@ -47,6 +48,12 @@ in
       );
       default = null;
       description = "Default web browser exported via `BROWSER` and used for URL handlers and desktop keybindings.";
+    };
+    resolved = mkOption {
+      type = types.attrs;
+      default = { };
+      internal = true;
+      description = "Resolved command metadata derived from `oix.defaults`.";
     };
   };
 }

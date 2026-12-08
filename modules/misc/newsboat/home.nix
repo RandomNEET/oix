@@ -5,6 +5,16 @@
   pkgs,
   ...
 }:
+let
+  inFirejail =
+    (config.programs.firejail.enable or false)
+    && (config.programs.firejail.wrappedBinaries.newsboat.enable or false);
+  browserCmd =
+    if inFirejail then
+      config.oix.defaults.resolved.browser.sandboxLaunch
+    else
+      config.oix.defaults.resolved.browser.command;
+in
 {
   programs.newsboat = {
     enable = true;
@@ -46,7 +56,7 @@
       highlight article "https?://[^ ]+" color4 default
       highlight article "\[[0-9]+\]" color6 default bold
     '';
-    browser = "${lib.getExe pkgs.${config.oix.defaults.browser}}";
+    browser = lib.mkIf (browserCmd != null) (lib.escapeShellArgs browserCmd);
   };
   home.packages = lib.optionals (osConfig.oix.desktop.enable or false) [
     (pkgs.makeDesktopItem {

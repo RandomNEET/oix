@@ -23,8 +23,10 @@
         parseEmoji = true;
       };
       os = {
-        editPreset = config.oix.defaults.editor;
         disableStartupPopups = true;
+      }
+      // lib.optionalAttrs (config.oix.defaults.editor != null) {
+        editPreset = config.oix.defaults.editor;
       };
     };
   };

@@ -2,16 +2,14 @@
   osConfig,
   config,
   lib,
-  fileManagerExe,
   autoclicker,
 }:
 let
   inherit (lib) optional;
-  termInfo = import ../../shared/scripts/terminal.nix { inherit config; };
-  terminal = termInfo.exe;
-  fileManager = "${fileManagerExe} ${config.oix.defaults.fileManager}";
-  editor = "${terminal} ${termInfo.classArg "terminal.editor"} -e ${config.oix.defaults.editor}";
-  browser = config.oix.defaults.browser;
+  terminal = config.oix.defaults.resolved.terminal.exe;
+  editor = config.oix.defaults.resolved.editor.launch;
+  fileManager = config.oix.defaults.resolved.fileManager.launch;
+  browser = config.oix.defaults.resolved.browser.launch;
 in
 {
   bind = [
@@ -31,9 +29,6 @@ in
     "SUPER+CTRL,s,minimized"
 
     "SUPER,Return,spawn,${terminal}"
-    "SUPER,f,spawn,${fileManager}"
-    "SUPER,e,spawn,${editor}"
-    "SUPER,b,spawn,${browser}"
     "SUPER,Space,spawn,noctalia msg panel-toggle launcher"
     "SUPER,v,spawn,noctalia msg panel-toggle clipboard"
     "SUPER+SHIFT,a,spawn,noctalia msg panel-toggle control-center"
@@ -146,6 +141,9 @@ in
 
     "SUPER,m,setkeymode,mouse"
   ]
+  ++ optional (fileManager != null) "SUPER,f,spawn,${fileManager}"
+  ++ optional (editor != null) "SUPER,e,spawn,${editor}"
+  ++ optional (browser != null) "SUPER,b,spawn,${browser}"
   ++ optional config.programs.tmux.enable "SUPER,t,spawn,${terminal} -e tmux"
   ++ optional config.programs.password-store.enable "SUPER+SHIFT,p,spawn,noctalia msg panel-toggle launcher /pass"
   ++ optional (osConfig.oix.gaming.enable or false

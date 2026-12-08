@@ -7,10 +7,28 @@
   ...
 }:
 let
-  inherit (lib) optionalAttrs getExe getExe';
+  inherit (lib)
+    optionalAttrs
+    escapeShellArgs
+    getExe
+    getExe'
+    ;
   desktopEnabled = osConfig.oix.desktop.enable or false;
   themesEnabled = osConfig.oix.appearance.themes.enable or false;
   colors = config.lib.stylix.colors.withHashtag;
+  inFirejail =
+    (config.programs.firejail.enable or false)
+    && (config.programs.firejail.wrappedBinaries.aerc.enable or false);
+  editorCmd =
+    if inFirejail then
+      config.oix.defaults.resolved.editor.sandboxLaunch
+    else
+      config.oix.defaults.resolved.editor.command;
+  browserCmd =
+    if inFirejail then
+      config.oix.defaults.resolved.browser.sandboxLaunch
+    else
+      config.oix.defaults.resolved.browser.command;
 in
 {
   programs.aerc = {
@@ -41,34 +59,20 @@ in
         "application/pdf" = "${getExe' pkgs.poppler-utils "pdftotext"} - -l 10 -nopgbrk -q - | fmt -w 100";
         ".filename,~.*\\.csv" = "column -t --separator=\",\"";
       };
-      openers = {
-        "text/plain" = "${
-          if config.oix.defaults.terminal == "foot" then
-            getExe' pkgs.foot "foot"
-          else
-            getExe pkgs.${config.oix.defaults.terminal}
-        } -e ${
-          if config.oix.defaults.editor == "nvim" then
-            getExe config.programs.nixvim.build.package
-          else if config.oix.defaults.editor == "helix" then
-            getExe pkgs.helix
-          else
-            getExe pkgs.neovim
-        } ${
-          if config.oix.defaults.editor == "nvim" then
-            "--clean -c 'set clipboard=unnamedplus' -c 'nnoremap q ZQ'"
-          else
-            ""
-        } {}";
-        "x-scheme-handler/http*" = "${getExe pkgs.${config.oix.defaults.browser}} {}";
-        "text/html" = "${getExe pkgs.${config.oix.defaults.browser}} {}";
-      }
-      // optionalAttrs desktopEnabled { use-terminal-pinentry = "true"; }
-      // optionalAttrs config.programs.swayimg.enable { "image/*" = "${getExe pkgs.swayimg} {}"; }
-      // optionalAttrs config.programs.zathura.enable { "application/pdf" = "${getExe pkgs.zathura} {}"; }
-      // optionalAttrs config.programs.thunderbird.enable {
-        "message/rfc822" = "${getExe pkgs.thunderbird}";
-      };
+      openers =
+        optionalAttrs (browserCmd != null) {
+          "x-scheme-handler/http*" = "${escapeShellArgs browserCmd} {}";
+          "text/html" = "${escapeShellArgs browserCmd} {}";
+        }
+        // optionalAttrs (editorCmd != null) {
+          "text/plain" = "${escapeShellArgs editorCmd} {}";
+        }
+        // optionalAttrs desktopEnabled { use-terminal-pinentry = "true"; }
+        // optionalAttrs config.programs.swayimg.enable { "image/*" = "${getExe pkgs.swayimg} {}"; }
+        // optionalAttrs config.programs.zathura.enable { "application/pdf" = "${getExe pkgs.zathura} {}"; }
+        // optionalAttrs config.programs.thunderbird.enable {
+          "message/rfc822" = "${getExe pkgs.thunderbird}";
+        };
     };
     stylesets = lib.mkIf themesEnabled {
       stylix = ''

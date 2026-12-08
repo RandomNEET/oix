@@ -52,6 +52,12 @@
     }
     {
       match = {
+        class = "^(terminal\\.browser)$";
+      };
+      opacity = "0.80 0.80";
+    }
+    {
+      match = {
         class = "^(code)$";
       };
       opacity = "0.80 0.80";

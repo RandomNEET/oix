@@ -1,11 +1,14 @@
-{
-  config,
-  lib,
-  pkgs,
-}:
+{ config, lib }:
 let
-  inherit (lib) getExe;
   startPage = "file://${config.xdg.configHome}/qutebrowser/startpage/index.html";
+  inFirejail =
+    (config.programs.firejail.enable or false)
+    && (config.programs.firejail.wrappedBinaries.qutebrowser.enable or false);
+  editorCmd =
+    if inFirejail then
+      config.oix.defaults.resolved.editor.sandboxLaunch
+    else
+      config.oix.defaults.resolved.editor.command;
 in
 {
   window = {
@@ -72,38 +75,7 @@ in
     };
   };
 
-  editor = lib.optionalAttrs (config.oix.defaults.terminal != null) {
-    command = lib.flatten [
-      (
-        if config.oix.defaults.terminal == "foot" then
-          "${pkgs.foot}/bin/foot"
-        else
-          lib.getExe pkgs.${config.oix.defaults.terminal}
-      )
-      "-e"
-      (
-        if config.oix.defaults.editor == "nvim" then
-          [
-            (getExe config.programs.nixvim.build.package)
-            "--clean"
-            "--cmd"
-            "set clipboard=unnamedplus"
-            "--cmd"
-            "nnoremap q ZQ"
-          ]
-        else if config.oix.defaults.editor == "helix" then
-          [ (getExe pkgs.helix) ]
-        else
-          [
-            (getExe pkgs.neovim)
-            "--clean"
-            "--cmd"
-            "set clipboard=unnamedplus"
-            "--cmd"
-            "nnoremap q ZQ"
-          ]
-      )
-      "{file}"
-    ];
+  editor = lib.optionalAttrs (editorCmd != null) {
+    command = editorCmd ++ [ "{file}" ];
   };
 }
