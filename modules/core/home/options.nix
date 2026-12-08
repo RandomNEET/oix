@@ -18,6 +18,7 @@ in
       type = types.nullOr (
         types.enum [
           "yazi"
+          "superfile"
           "thunar"
         ]
       );

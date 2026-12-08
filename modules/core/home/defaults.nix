@@ -27,6 +27,10 @@ in
       message = "oix.defaults.fileManager is set to 'yazi', but modules/file-manager/yazi is not imported.";
     }
     {
+      assertion = cfg.fileManager != "superfile" || config.programs.superfile.enable;
+      message = "oix.defaults.fileManager is set to 'superfile', but modules/file-manager/superfile is not imported.";
+    }
+    {
       assertion = cfg.fileManager != "thunar" || hasThunar;
       message = "oix.defaults.fileManager is set to 'thunar', but modules/file-manager/thunar is not imported.";
     }
