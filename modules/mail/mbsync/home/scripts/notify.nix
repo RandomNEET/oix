@@ -67,7 +67,7 @@ pkgs.writers.writePython3 "mbsync-notify" { flakeIgnore = [ "E501" ]; } ''
 
 
   def main():
-      state = Path(${builtins.toJSON "${config.xdg.stateHome}/mbsync-notify.json"})
+      state = Path(${builtins.toJSON "${config.xdg.stateHome}/mbsync/notify.json"})
       state.parent.mkdir(parents=True, exist_ok=True)
       seen = set(json.loads(state.read_text())) if state.exists() else None
       current = {}
