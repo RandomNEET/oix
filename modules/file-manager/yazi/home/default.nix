@@ -9,14 +9,6 @@
 }:
 {
   programs.yazi = lib.mkMerge [
-    (import ./plugins {
-      inherit
-        osConfig
-        config
-        lib
-        pkgs
-        ;
-    })
     {
       enable = true;
       package = pkgs.yazi.override {
@@ -30,6 +22,21 @@
       theme = import ./theme.nix;
       initLua = builtins.readFile ./init.lua; # init.lua for yazi itself
     }
+    (import ./plugins.nix {
+      inherit
+        osConfig
+        config
+        lib
+        pkgs
+        ;
+    })
+    (lib.mkIf config.programs.zoxide.enable {
+      initLua = ''
+        require("zoxide"):setup({
+          update_db = true,
+        })
+      '';
+    })
   ];
 
   oix.defaults.fileManager = lib.mkDefault "yazi";

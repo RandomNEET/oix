@@ -9,21 +9,55 @@ let
   desktopEnabled = osConfig.oix.desktop.enable or false;
 in
 {
-  initLua = builtins.readFile ./init.lua; # init.lua for plugins
   plugins =
     with pkgs.yaziPlugins;
     {
       inherit
-        bookmarks
         chmod
-        diff
-        full-border
-        git
-        mediainfo
         piper
+        mediainfo
         smart-filter
         toggle-pane
         ;
+      git = {
+        package = pkgs.yaziPlugins.git;
+        setup = true;
+        settings = {
+          order = 1500;
+        };
+      };
+      bookmarks = {
+        package = pkgs.yaziPlugins.bookmarks;
+        setup = true;
+        settings = {
+          last_directory = {
+            enable = true;
+            persist = false;
+            mode = "dir";
+          };
+          persist = "all";
+          desc_format = "full";
+          file_pick_mode = "hover";
+          custom_desc_input = false;
+          show_keys = false;
+          notify = {
+            enable = true;
+            timeout = 1;
+            message = {
+              new = "New bookmark '<key>' -> '<folder>'";
+              delete = "Deleted bookmark in '<key>'";
+              delete_all = "Deleted all bookmarks";
+            };
+          };
+        };
+      };
+      full-border = {
+        package = pkgs.yaziPlugins.full-border;
+        setup = true;
+        settings = {
+          set = "rounded";
+        };
+      };
       # TEMPFIX: compress 0.6 uses fs.unique_name, removed in Yazi 26.9.1.
       # Remove this override once the packaged plugin uses fs.unique upstream.
       # Upstream: https://github.com/KKV9/compress.yazi/blob/main/main.lua
@@ -35,43 +69,15 @@ in
         '';
       });
     }
-    // optionalAttrs config.programs.lazygit.enable {
-      lazygit = pkgs.yaziPlugins.lazygit;
-    }
     // optionalAttrs desktopEnabled {
       wl-clipboard = pkgs.yaziPlugins.wl-clipboard;
+    }
+    // optionalAttrs config.programs.lazygit.enable {
+      lazygit = pkgs.yaziPlugins.lazygit;
     };
   settings = {
     plugin = {
-      prepend_fetchers = [
-        # git
-        {
-          id = "git";
-          url = "*";
-          run = "git";
-          group = "git";
-        }
-        {
-          id = "git";
-          url = "*/";
-          run = "git";
-          group = "git";
-        }
-      ];
       prepend_previewers = [
-        # mediainfo
-        {
-          mime = "{audio,video,image}/*";
-          run = "mediainfo";
-        }
-        {
-          mime = "application/subrip";
-          run = "mediainfo";
-        }
-        {
-          mime = "application/postscript";
-          run = "mediainfo";
-        }
         # piper
         {
           url = "*/";
@@ -88,6 +94,19 @@ in
         {
           mime = "application/sqlite3";
           run = ''piper -- ${getExe pkgs.sqlite} "$1" ".schema --indent"'';
+        }
+        # mediainfo
+        {
+          mime = "{audio,video,image}/*";
+          run = "mediainfo";
+        }
+        {
+          mime = "application/subrip";
+          run = "mediainfo";
+        }
+        {
+          mime = "application/postscript";
+          run = "mediainfo";
         }
       ];
       append_previewers = [
@@ -112,47 +131,26 @@ in
           run = "mediainfo";
         }
       ];
+      prepend_fetchers = [
+        # git
+        {
+          id = "git";
+          url = "*";
+          run = "git";
+          group = "git";
+        }
+        {
+          id = "git";
+          url = "*/";
+          run = "git";
+          group = "git";
+        }
+      ];
     };
   };
   keymap = {
     mgr = {
       prepend_keymap = [
-        # bookmarks
-        {
-          on = [ "M" ];
-          run = "plugin bookmarks save";
-          desc = "Save current position as a bookmark";
-        }
-        {
-          on = [ "'" ];
-          run = "plugin bookmarks jump";
-          desc = "Jump to a bookmark";
-        }
-        {
-          on = [
-            "b"
-            "d"
-          ];
-          run = "plugin bookmarks delete";
-          desc = "Delete a bookmark";
-        }
-        {
-          on = [
-            "b"
-            "D"
-          ];
-          run = "plugin bookmarks delete_all";
-          desc = "Delete all bookmarks";
-        }
-        # chmod
-        {
-          on = [
-            "c"
-            "m"
-          ];
-          run = "plugin chmod";
-          desc = "Chmod on selected files";
-        }
         # compress
         {
           on = [
@@ -199,11 +197,41 @@ in
           run = "plugin compress -phl";
           desc = "Archive selected files (password+header+level)";
         }
-        # diff
+        # chmod
         {
-          on = "<A-d>";
-          run = "plugin diff";
-          desc = "Diff the selected with the hovered file";
+          on = [
+            "c"
+            "m"
+          ];
+          run = "plugin chmod";
+          desc = "Chmod on selected files";
+        }
+        # bookmarks
+        {
+          on = [ "M" ];
+          run = "plugin bookmarks save";
+          desc = "Save current position as a bookmark";
+        }
+        {
+          on = [ "'" ];
+          run = "plugin bookmarks jump";
+          desc = "Jump to a bookmark";
+        }
+        {
+          on = [
+            "b"
+            "d"
+          ];
+          run = "plugin bookmarks delete";
+          desc = "Delete a bookmark";
+        }
+        {
+          on = [
+            "b"
+            "D"
+          ];
+          run = "plugin bookmarks delete_all";
+          desc = "Delete all bookmarks";
         }
         # smart-filter
         {
@@ -223,6 +251,14 @@ in
           desc = "Maximize or restore the preview pane";
         }
       ]
+      ++ optionals desktopEnabled [
+        # wl-clipboard
+        {
+          on = "Y";
+          run = "plugin wl-clipboard";
+          desc = "Copy to system clipboard";
+        }
+      ]
       ++ optionals config.programs.lazygit.enable [
         # lazygit
         {
@@ -232,14 +268,6 @@ in
           ];
           run = "plugin lazygit";
           desc = "run lazygit";
-        }
-      ]
-      ++ optionals desktopEnabled [
-        # wl-clipboard
-        {
-          on = "Y";
-          run = "plugin wl-clipboard";
-          desc = "Copy to system clipboard";
         }
       ];
     };
