@@ -16,32 +16,32 @@ let
       ;
 
     DESKTOP =
-      if (config.xdg.userDirs.desktop != null) then
+      if config.xdg.userDirs.desktop != null then
         config.xdg.userDirs.desktop
       else
         "${config.home.homeDirectory}/Desktop";
     DOCUMENTS =
-      if (config.xdg.userDirs.documents != null) then
+      if config.xdg.userDirs.documents != null then
         config.xdg.userDirs.documents
       else
         "${config.home.homeDirectory}/Documents";
     DOWNLOADS =
-      if (config.xdg.userDirs.download != null) then
+      if config.xdg.userDirs.download != null then
         config.xdg.userDirs.download
       else
         "${config.home.homeDirectory}/Downloads";
     MUSIC =
-      if (config.xdg.userDirs.music != null) then
+      if config.xdg.userDirs.music != null then
         config.xdg.userDirs.music
       else
         "${config.home.homeDirectory}/Music";
     PICTURES =
-      if (config.xdg.userDirs.pictures != null) then
+      if config.xdg.userDirs.pictures != null then
         config.xdg.userDirs.pictures
       else
         "${config.home.homeDirectory}/Pictures";
     VIDEOS =
-      if (config.xdg.userDirs.videos != null) then
+      if config.xdg.userDirs.videos != null then
         config.xdg.userDirs.videos
       else
         "${config.home.homeDirectory}/Videos";

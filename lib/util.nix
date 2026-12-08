@@ -36,7 +36,7 @@
                   && (extension == null || lib.hasSuffix extension name);
                 isMatchSymlink = type == "symlink" && builtins.elem "symlink" types;
               in
-              if isMatchDir || isMatchFile || isMatchSymlink then fullPath else null
+              if (isMatchDir || isMatchFile || isMatchSymlink) then fullPath else null
             ) filtered;
 
             # Filter out null values

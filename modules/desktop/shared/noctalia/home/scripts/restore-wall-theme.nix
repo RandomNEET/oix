@@ -5,7 +5,7 @@
 }:
 let
   defaultTheme =
-    if (osConfig.oix.appearance.themes.enable or false) then
+    if osConfig.oix.appearance.themes.enable or false then
       builtins.head (osConfig.oix.appearance.themes.list or [ ])
     else
       "original";

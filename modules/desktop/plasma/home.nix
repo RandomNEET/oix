@@ -9,7 +9,7 @@
 {
   imports = [
     (
-      if (meta.channel == "unstable") then
+      if meta.channel == "unstable" then
         inputs.plasma-manager.homeModules.plasma-manager
       else
         inputs.plasma-manager-stable.homeModules.plasma-manager

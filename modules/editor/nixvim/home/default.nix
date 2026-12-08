@@ -7,7 +7,7 @@
 {
   imports = [
     (
-      if (meta.channel == "unstable") then
+      if meta.channel == "unstable" then
         inputs.nixvim.homeModules.nixvim
       else
         inputs.nixvim-stable.homeModules.nixvim

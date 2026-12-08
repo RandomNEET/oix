@@ -19,7 +19,7 @@ in
 {
   imports = lib.optionals (meta.platform == "home-manager") [
     (
-      if (meta.channel == "unstable") then
+      if meta.channel == "unstable" then
         inputs.stylix.homeModules.stylix
       else
         inputs.stylix-stable.homeModules.stylix

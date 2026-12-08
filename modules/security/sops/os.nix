@@ -8,7 +8,7 @@
 {
   imports = [
     (
-      if (meta.channel == "unstable") then
+      if meta.channel == "unstable" then
         inputs.sops-nix.nixosModules.sops
       else
         inputs.sops-nix-stable.nixosModules.sops
@@ -19,7 +19,7 @@
     age = {
       sshKeyPaths = [
         (
-          if (config.oix.storage.impermanence.enable or false) then
+          if config.oix.storage.impermanence.enable or false then
             "${config.oix.storage.impermanence.persistDir}/etc/ssh/ssh_host_ed25519_key"
           else
             "/etc/ssh/ssh_host_ed25519_key"

@@ -9,7 +9,7 @@
 {
   imports = [
     (
-      if (meta.channel == "unstable") then
+      if meta.channel == "unstable" then
         inputs.sops-nix.homeManagerModules.sops
       else
         inputs.sops-nix-stable.homeManagerModules.sops

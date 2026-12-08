@@ -8,7 +8,7 @@
 {
   imports = [
     (
-      if (meta.channel == "unstable") then
+      if meta.channel == "unstable" then
         inputs.lanzaboote.nixosModules.lanzaboote
       else
         inputs.lanzaboote-stable.nixosModules.lanzaboote

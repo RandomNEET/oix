@@ -18,7 +18,7 @@ in
   imports = [
     ./options.nix
     (
-      if (meta.channel == "unstable") then
+      if meta.channel == "unstable" then
         inputs.stylix.nixosModules.stylix
       else
         inputs.stylix-stable.nixosModules.stylix

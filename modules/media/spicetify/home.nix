@@ -11,7 +11,7 @@ let
   spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 
   themeName =
-    if (osConfig.oix.appearance.themes.enable or false) then
+    if osConfig.oix.appearance.themes.enable or false then
       mylib.theme.getBase16Scheme config.stylix.base16Scheme
     else
       "default";
@@ -54,7 +54,7 @@ in
 {
   imports = [
     (
-      if (meta.channel == "unstable") then
+      if meta.channel == "unstable" then
         inputs.spicetify-nix.homeManagerModules.default
       else
         inputs.spicetify-nix-stable.homeManagerModules.default

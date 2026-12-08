@@ -17,7 +17,7 @@ in
 {
   imports = [
     (
-      if (meta.channel == "unstable") then
+      if meta.channel == "unstable" then
         inputs.mangowm.hmModules.mango
       else
         inputs.mangowm-stable.hmModules.mango

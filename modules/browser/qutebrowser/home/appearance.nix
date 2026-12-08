@@ -11,7 +11,7 @@ let
       mylib.theme.getThemePrimaryColor colors config.stylix.base16Scheme
     else
       fallbackColors.base0D;
-  polarity = if themesEnabled && config.stylix.polarity == "light" then "light" else "dark";
+  polarity = if (themesEnabled && config.stylix.polarity == "light") then "light" else "dark";
   ch = hex: i: (builtins.fromTOML "v=0x${builtins.substring i 2 hex}").v;
   hexToRgba =
     hex: alpha:

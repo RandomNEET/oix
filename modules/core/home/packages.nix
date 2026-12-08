@@ -1,7 +1,7 @@
 { pkgs, meta, ... }:
 {
   home.packages =
-    if (meta.platform == "home-manager") then
+    if meta.platform == "home-manager" then
       with pkgs;
       [
         _7zz-rar

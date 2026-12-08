@@ -13,7 +13,7 @@ let
       exe =
         if cfg.terminal == null then
           null
-        else if isFoot && config.programs.foot.server.enable then
+        else if (isFoot && config.programs.foot.server.enable) then
           "footclient"
         else
           cfg.terminal;
@@ -214,16 +214,16 @@ in
   };
 
   home.sessionVariables =
-    (optionalAttrs (cfg.terminal != null) {
+    optionalAttrs (cfg.terminal != null) {
       TERMINAL = cfg.terminal;
-    })
-    // (optionalAttrs (cfg.browser != null) {
+    }
+    // optionalAttrs (cfg.browser != null) {
       BROWSER = cfg.browser;
-    })
-    // (optionalAttrs (cfg.editor == "vscode") {
+    }
+    // optionalAttrs (cfg.editor == "vscode") {
       EDITOR = "code --wait";
       VISUAL = "code --wait";
-    });
+    };
 
   assertions = [
     {

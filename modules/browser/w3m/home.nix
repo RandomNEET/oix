@@ -16,7 +16,7 @@
       };
     }
     (
-      if (osConfig.oix.desktop.enable or false) then
+      if osConfig.oix.desktop.enable or false then
         {
           w3mImg2Sixel = "img2sixel";
           extraPackages = with pkgs; [ libsixel ];

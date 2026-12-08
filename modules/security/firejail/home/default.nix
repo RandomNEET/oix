@@ -68,7 +68,7 @@ let
               # Suppress only complete, known Firejail warning lines
               grepPatterns = lib.concatMapStrings (p: " -e ${lib.escapeShellArg p}") opts.filterStderr.patterns;
               stderrFilter =
-                if opts.filterStderr.enable && (opts.filterStderr.patterns != [ ]) then
+                if (opts.filterStderr.enable && opts.filterStderr.patterns != [ ]) then
                   "2> >(${pkgs.gnugrep}/bin/grep -F -x -v ${grepPatterns} >&2)"
                 else
                   "";

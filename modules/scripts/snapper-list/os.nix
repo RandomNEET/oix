@@ -6,7 +6,7 @@
 }:
 let
   snapper-list =
-    if (config.services.snapper.configs != { }) then
+    if config.services.snapper.configs != { } then
       let
         configNames = builtins.attrNames config.services.snapper.configs;
       in

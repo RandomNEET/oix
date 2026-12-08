@@ -2,7 +2,7 @@
 {
   imports = [
     (
-      if (meta.channel == "unstable") then
+      if meta.channel == "unstable" then
         inputs.nix-index-database.homeModules.nix-index
       else
         inputs.nix-index-database-stable.homeModules.nix-index
