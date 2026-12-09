@@ -83,7 +83,6 @@ in
         bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
       ''
       + optionalString themesEnabled ''
-        # Theme
         set -g status-style "fg=${colors.base05},bg=${colors.base00}"
         set -wg window-status-style "fg=${colors.base05},bg=${colors.base00}"
         set -wg window-status-current-style "fg=${primaryColor},bg=${colors.base00}"
