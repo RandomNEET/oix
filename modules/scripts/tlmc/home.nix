@@ -31,7 +31,7 @@ let
     Usage:
       tlmc COMMAND [ARGS] [COMMAND [ARGS] ...] LIBRARY_OR_CIRCLE
       tlmc news
-      tlmc sync [delete] [exclude PATTERN]... LIBRARY_OR_CIRCLE
+      tlmc sync [--delete|--delete-all] [exclude PATTERN]... LIBRARY_OR_CIRCLE
       tlmc add LOCAL_DIR
       tlmc edit LOCAL_DIR
       tlmc delete LOCAL_DIR
@@ -48,7 +48,8 @@ let
       split     Split single-FLAC albums with CUE sheets into individual tracks
 
     Sync subcommands:
-      delete    Delete files in selected directories if absent remotely
+      --delete, delete  Delete remote-missing files but keep split tracks and generated playlists
+      --delete-all      Delete remote-missing files, including generated files in the sync scope
       exclude PATTERN  Exclude and protect matching paths (repeatable; rsync patterns)
                        Leading / is relative to the library, even for a single circle
 
@@ -170,15 +171,19 @@ let
     }
 
     sync_tlmc() {
-      local delete_flag=""
+      local delete_mode=""
       local pattern
       local -a exclude_patterns=()
       LOCAL_DIR=""
 
       while [ "$#" -gt 0 ]; do
         case "$1" in
-        delete)
-          delete_flag="--delete"
+        delete | --delete)
+          delete_mode="protect-generated"
+          shift
+          ;;
+        --delete-all)
+          delete_mode="all"
           shift
           ;;
         exclude)
@@ -205,13 +210,17 @@ let
       require_local_dir
 
       local filter_file circle circle_name album safe_circle safe_album granularity status sync_root
-      local circle_count=0 album_circle_count=0 album_count=0
+      local safe_playlist circle_count=0 album_circle_count=0 album_count=0
       local -a circles=()
       filter_file=$(mktemp) || exit 1
 
       for pattern in "''${exclude_patterns[@]}"; do
         printf 'P %s\n- %s\n' "$pattern" "$pattern" >>"$filter_file"
       done
+
+      if [ "$delete_mode" = "protect-generated" ]; then
+        printf -- '- tracks/\n- split/\n' >>"$filter_file"
+      fi
 
       sync_root="$LOCAL_DIR"
       if [ -f "$LOCAL_DIR/.config" ]; then
@@ -229,6 +238,11 @@ let
         }
 
         printf 'P /%s/.config\n- /%s/.config\n' "$safe_circle" "$safe_circle" >>"$filter_file"
+        if [ "$delete_mode" = "protect-generated" ]; then
+          safe_playlist=$(escape_filter_path "$(circle_playlist_name "$circle_name")")
+          printf -- '- /%s/%s.m3[u]\n' \
+            "$safe_circle" "$safe_playlist" >>"$filter_file"
+        fi
         if [ "$granularity" = "circle" ]; then
           printf '+ /%s/***\n' "$safe_circle" >>"$filter_file"
           circle_count=$((circle_count + 1))
@@ -248,10 +262,13 @@ let
       echo "Syncing under: $LOCAL_DIR"
       echo "  circle mode: $circle_count circle(s)"
       echo "  album mode:  $album_circle_count circle(s), $album_count album(s)"
-      [ -z "$delete_flag" ] || echo "[MODE: DELETE ENABLED]"
+      case "$delete_mode" in
+      protect-generated) echo "[MODE: DELETE ENABLED, GENERATED FILES PROTECTED]" ;;
+      all) echo "[MODE: DELETE ALL ENABLED]" ;;
+      esac
 
       local -a rsync_args=(-avz --progress --filter=". $filter_file")
-      [ -z "$delete_flag" ] || rsync_args+=("$delete_flag")
+      [ -z "$delete_mode" ] || rsync_args+=(--delete)
       rsync-ssl "''${rsync_args[@]}" "$URL/" "$sync_root/"
       status=$?
       rm -f "$filter_file"
@@ -1336,7 +1353,7 @@ let
         argument="$1"
         shift
         case "$command:$argument" in
-        sync:delete | playlist:rebuild | playlist:delete)
+        sync:delete | sync:--delete | sync:--delete-all | playlist:rebuild | playlist:delete)
           arguments+=("$argument")
           counts[''${#commands[@]}-1]=$((counts[''${#commands[@]}-1] + 1))
           continue
