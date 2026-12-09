@@ -158,6 +158,14 @@ rec {
         wallpaper.automation.enabled = lib.mkForce false;
       };
     };
+    zsh = {
+      initContent = lib.mkAfter ''
+        if [[ -f "${config.programs.zsh.dotDir}/proxy" ]]; then
+          source "${config.programs.zsh.dotDir}/proxy"
+        fi
+      '';
+    };
+
   };
   wayland = {
     windowManager = {

@@ -4,9 +4,6 @@
   pkgs,
   ...
 }:
-let
-  username = config.home.username;
-in
 {
   oix = {
     defaults = {
@@ -22,20 +19,20 @@ in
         zenith = {
           hostname = "zenith.local";
           port = 22;
-          user = username;
+          user = "howl";
           identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/zenith";
           addKeysToAgent = "yes";
         };
         gale = {
           hostname = "gale.local";
           port = 22;
-          user = username;
+          user = "howl";
           identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/gale";
           addKeysToAgent = "yes";
         };
         pi = {
           hostname = "pi.local";
-          user = username;
+          user = "howl";
           identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/pi";
           addKeysToAgent = "yes";
         };
