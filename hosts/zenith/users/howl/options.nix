@@ -255,6 +255,7 @@ rec {
   };
   home = {
     packages = with pkgs; [
+      splayer-next
       osu-lazer
       prismlauncher
     ];
