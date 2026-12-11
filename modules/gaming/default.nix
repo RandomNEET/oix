@@ -1,6 +1,6 @@
 { mylib, ... }:
 {
-  imports = mylib.util.scanPaths ./. {
+  imports = mylib.fs.scanPaths ./. {
     types = [ "directory" ];
     exclude = [ "shared" ];
   };

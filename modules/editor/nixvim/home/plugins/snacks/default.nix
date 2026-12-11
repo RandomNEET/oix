@@ -1,6 +1,6 @@
 { mylib, ... }:
 {
-  imports = mylib.util.scanPaths ./. { types = [ "regular" ]; };
+  imports = mylib.fs.scanPaths ./. { types = [ "regular" ]; };
 
   programs.nixvim = {
     plugins.snacks = {

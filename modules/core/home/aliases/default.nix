@@ -5,5 +5,5 @@
     diff = "diff -u --color";
   };
 
-  imports = mylib.util.scanPaths ./. { types = [ "regular" ]; };
+  imports = mylib.fs.scanPaths ./. { types = [ "regular" ]; };
 }

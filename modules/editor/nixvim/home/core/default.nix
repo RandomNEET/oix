@@ -1,1 +1,1 @@
-{ mylib, ... }: { imports = mylib.util.scanPaths ./. { types = [ "regular" ]; }; }
+{ mylib, ... }: { imports = mylib.fs.scanPaths ./. { types = [ "regular" ]; }; }

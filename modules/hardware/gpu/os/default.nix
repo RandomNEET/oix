@@ -1,1 +1,1 @@
-{ mylib, ... }: { imports = mylib.util.scanPaths ./. { }; }
+{ mylib, ... }: { imports = mylib.fs.scanPaths ./. { }; }

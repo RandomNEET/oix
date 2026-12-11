@@ -13,5 +13,5 @@
         inputs.nixvim-stable.homeModules.nixvim
     )
   ]
-  ++ mylib.util.scanPaths ./. { types = [ "directory" ]; };
+  ++ mylib.fs.scanPaths ./. { types = [ "directory" ]; };
 }

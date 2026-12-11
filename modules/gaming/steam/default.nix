@@ -1,7 +1,7 @@
 { mylib, meta, ... }:
 {
   imports = [
-    (mylib.util.mkModule ./. meta)
+    (mylib.module.mkModule ./. meta)
     ../shared
   ];
 }

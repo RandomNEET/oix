@@ -1,5 +1,5 @@
 { mylib, meta, ... }:
 {
-  imports = mylib.util.scanPaths ./. { };
+  imports = mylib.fs.scanPaths ./. { };
   config.meta = meta;
 }

@@ -1,8 +1,12 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  mylib,
+  ...
+}:
 let
   inherit (lib) getExe getExe' optionalAttrs;
   cfg = config.oix.defaults;
-  hasPackage = name: builtins.any (p: (lib.getName p) == name) config.home.packages;
 
   terminal =
     let
@@ -247,7 +251,7 @@ in
       message = "oix.defaults.fileManager is set to 'superfile', but modules/file-manager/superfile is not imported.";
     }
     {
-      assertion = cfg.fileManager != "thunar" || hasPackage "thunar";
+      assertion = cfg.fileManager != "thunar" || mylib.pkgs.hasHomePackage "thunar" config;
       message = "oix.defaults.fileManager is set to 'thunar', but modules/file-manager/thunar is not imported.";
     }
     {

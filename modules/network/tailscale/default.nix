@@ -1,1 +1,1 @@
-{ mylib, meta, ... }: mylib.util.mkModule ./. meta
+{ mylib, meta, ... }: mylib.module.mkModule ./. meta

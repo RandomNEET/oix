@@ -1,5 +1,5 @@
 { mylib, ... }: {
-  imports = mylib.util.scanPaths ./. { };
+  imports = mylib.fs.scanPaths ./. { };
 
   home = {
     preferXdgDirectories = true;
