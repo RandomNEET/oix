@@ -41,6 +41,7 @@ in
     "SUPER+ALT,l,spawn,noctalia msg session lock"
     "SUPER,BackSpace,spawn,noctalia msg panel-toggle session"
     "SUPER,F10,spawn,${terminal} -e btop"
+    "SUPER,F11,spawn,noctalia msg color-pick"
     "SUPER,F12,spawn_shell,kill $(cat /tmp/auto-clicker.pid) 2>/dev/null || ${autoclicker} --cps 40"
 
     "SUPER,Print,spawn,noctalia msg screenshot-region"

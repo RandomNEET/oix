@@ -81,7 +81,7 @@ in
     (mkBind "SUPER + ALT + L" ''hl.dsp.exec_cmd("noctalia msg session lock")'')
     (mkBind "SUPER + backspace" ''hl.dsp.exec_cmd("noctalia msg panel-toggle session")'')
     (mkBind "SUPER + F10" ''hl.dsp.exec_cmd("${terminal} -e btop")'')
-    (mkBind "SUPER + F11" ''hl.dsp.exec_cmd("pkill hyprpicker || hyprpicker --autocopy --format=hex")'')
+    (mkBind "SUPER + F11" ''hl.dsp.exec_cmd("noctalia msg color-pick")'')
     (mkBind "SUPER + F12" ''hl.dsp.exec_cmd("kill $(cat /tmp/auto-clicker.pid) 2>/dev/null || ${autoclicker} --cps 40")'')
 
     # Screenshot/Screencapture

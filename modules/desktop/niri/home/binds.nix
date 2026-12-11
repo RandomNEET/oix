@@ -119,6 +119,13 @@ in
       "btop"
     ];
   };
+  "Mod+F11" = {
+    spawn = [
+      "noctalia"
+      "msg"
+      "color-pick"
+    ];
+  };
   "Mod+F12" = {
     spawn-sh = "kill $(cat /tmp/auto-clicker.pid) 2>/dev/null || ${autoclicker} --cps 40";
   };

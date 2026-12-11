@@ -50,7 +50,6 @@ in
   home.packages = with pkgs; [
     libnotify
     wl-clipboard
-    hyprpicker
     wlrctl # mouse control
   ];
 }
