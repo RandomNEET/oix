@@ -39,25 +39,35 @@
             EnumerateSkipFirst = false;
             ModifierOnlyKeyTimeout = 250;
           };
+          # active switch hotkeys
           "Hotkey/TriggerKeys" = {
             "0" = "Shift+Control_L";
             "1" = "Shift+Control_R";
           };
+          "Hotkey/AltTriggerKeys"."0" = "Shift_L";
+          # disable unused default hotkeys
+          "Hotkey/EnumerateGroupForwardKeys" = { };
+          "Hotkey/EnumerateGroupBackwardKeys" = { };
+          "Hotkey/TogglePreedit" = { };
+          "Hotkey/ActivateKeys" = { };
+          "Hotkey/DeactivateKeys" = { };
         };
         addons = {
-          classicui.globalSection = {
-            TrayOutlineColor = "#000000";
-            TrayTextColor = "#ffffff";
-            UserAccentColor = false;
-          };
-          keyboard.globalSection = {
-            EmojiEnabled = true;
-          };
+          # active addons
           rime.globalSection = {
             SwitchInputMethodBehavior = "Commit raw input";
           };
           quickphrase.sections.TriggerKey."0" = "Control+Shift+Q";
-          unicode.sections.DirectUnicodeMode = { };
+          # disable unused addon hotkeys
+          clipboard.sections.TriggerKey = { };
+          unicode.sections = {
+            TriggerKey = { };
+            DirectUnicodeMode = { };
+          };
+          keyboard.sections = {
+            "Hint Trigger" = { };
+            "One Time Hint Trigger" = { };
+          };
         };
       };
     };
@@ -68,7 +78,7 @@
       "fcitx5/rime/default.custom.yaml".source = ./rime/default.custom.yaml;
       "fcitx5/rime/rime_ice.custom.yaml".source = ./rime/rime_ice.custom.yaml;
     };
-    # Disable autostart
+    # disable autostart
     configFile."autostart/org.fcitx.Fcitx5.desktop".text = ''
       [Desktop Entry]
       Type=Application
