@@ -21,10 +21,6 @@ let
       ]
       ++ optional config.programs.codex.enable openai.chatgpt;
     userSettings = {
-      "chat.disableAIFeatures" = true;
-      "workbench.settings.showAISearchToggle" = false;
-      "editor.aiStats.enabled" = false;
-
       vscode-neovim = {
         neovimInitVimPaths = {
           linux = "${config.xdg.configHome}/Code/User/vscode-neovim.lua";
