@@ -19,7 +19,14 @@
       shellWrapperName = "y";
       settings = import ./settings.nix { inherit osConfig mylib; };
       keymap = import ./keymap.nix { inherit meta; };
-      theme = import ./theme.nix;
+      theme = import ./theme.nix {
+        inherit
+          osConfig
+          config
+          lib
+          mylib
+          ;
+      };
       initLua = builtins.readFile ./init.lua; # init.lua for yazi itself
     }
     (import ./plugins.nix {
@@ -40,7 +47,4 @@
   ];
 
   oix.defaults.fileManager = lib.mkDefault "yazi";
-}
-// lib.optionalAttrs (osConfig.oix.appearance.themes.enable or false) {
-  stylix.targets.yazi.enable = true;
 }
