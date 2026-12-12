@@ -9,6 +9,10 @@
     programs.opencode = {
       tui = lib.mkForce { };
       cli.theme.name = "stylix";
+      themes.stylix.theme.background = {
+        dark = lib.mkForce "none";
+        light = lib.mkForce "none";
+      };
     };
   };
 

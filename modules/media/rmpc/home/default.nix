@@ -220,7 +220,7 @@ in
             format_tag_separator: " | ",
             browser_column_widths: [20, 38, 42],
 
-            background_color: "${colors.base00}",
+            background_color: None,
             text_color: "${colors.base05}",
 
             preview_label_style: (fg: "${colors.base0A}"),
@@ -422,7 +422,7 @@ in
             cava: (
                 bar_symbols: ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'],
                 inverted_bar_symbols: ['▔', '🮂', '🮃', '▀', '🮄', '🮅', '🮆', '█'],
-                bg_color: "${colors.base00}",
+                bg_color: None,
                 bar_width: 1,
                 bar_spacing: 1,
                 orientation: Bottom,

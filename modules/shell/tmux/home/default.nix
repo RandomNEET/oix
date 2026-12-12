@@ -83,10 +83,10 @@ in
         bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
       ''
       + optionalString themesEnabled ''
-        set -g status-style "fg=${colors.base05},bg=${colors.base00}"
-        set -wg window-status-style "fg=${colors.base05},bg=${colors.base00}"
-        set -wg window-status-current-style "fg=${primaryColor},bg=${colors.base00}"
-        set -wg window-status-activity-style "fg=${colors.base05},bg=${colors.base00}"
+        set -g status-style "fg=${colors.base05},bg=default"
+        set -wg window-status-style "fg=${colors.base05},bg=default"
+        set -wg window-status-current-style "fg=${primaryColor},bg=default"
+        set -wg window-status-activity-style "fg=${colors.base05},bg=default"
         set -wg window-status-bell-style "fg=${colors.base00},bg=${colors.base08}"
 
         set -g pane-border-style "fg=${colors.base01}"
@@ -103,12 +103,12 @@ in
         set -wg copy-mode-current-match-style "fg=${colors.base00},bg=${colors.base0A},bold"
         set -wg copy-mode-mark-style "fg=${colors.base00},bg=${colors.base0E}"
 
-        set -g popup-style "fg=${colors.base05},bg=${colors.base00}"
-        set -g popup-border-style "fg=${primaryColor},bg=${colors.base00}"
+        set -g popup-style "fg=${colors.base05},bg=default"
+        set -g popup-border-style "fg=${primaryColor},bg=default"
 
-        set -g menu-style "fg=${colors.base05},bg=${colors.base00}"
+        set -g menu-style "fg=${colors.base05},bg=default"
         set -g menu-selected-style "fg=${primaryColor},bg=${colors.base02},bold"
-        set -g menu-border-style "fg=${primaryColor},bg=${colors.base00}"
+        set -g menu-border-style "fg=${primaryColor},bg=default"
       '';
       plugins = with pkgs.tmuxPlugins; [
         fzf-tmux-url
@@ -159,11 +159,12 @@ in
             set -g @tmux-dotbar-ssh-icon '󰌘'
           ''
           + optionalString themesEnabled ''
-            set -g @tmux-dotbar-bg "${colors.base00}"
+            set -g @tmux-dotbar-bg "default"
             set -g @tmux-dotbar-fg "${colors.base03}"
             set -g @tmux-dotbar-fg-current "${primaryColor}"
             set -g @tmux-dotbar-fg-session "${colors.base03}"
             set -g @tmux-dotbar-fg-prefix "${primaryColor}"
+            set -g @tmux-dotbar-status-right "#{?client_prefix,#[fg=${primaryColor}]#[bg=${primaryColor}]#[fg=${colors.base00}]#[bold]#S#[default]#[fg=${primaryColor}],#[fg=${colors.base03}] #S }"
           '';
         }
       ];

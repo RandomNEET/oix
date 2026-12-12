@@ -62,7 +62,7 @@ in
             info = colors.base0C;
             muted = colors.base03;
             hintKey = colors.base04;
-            background = colors.base00;
+            background = "transparent";
             foreground = colors.base05;
             border = colors.base03;
             surface = colors.base01;
@@ -120,10 +120,10 @@ in
               playbarArtist = colors.base04;
               visualizerColorStart = colors.base0C;
               visualizerColorEnd = colors.base0E;
-              background = colors.base00;
+              background = "transparent";
               contextMenuBg = colors.base01;
               contextMenuBorder = colors.base03;
-              spectrumVerticalBg = colors.base00;
+              spectrumVerticalBg = "transparent";
               desktopLyricsBg = colors.base00;
               loginError = colors.base08;
               loginSuccess = colors.base0B;

@@ -66,26 +66,6 @@
     window-rule._children = [
       {
         match._props = {
-          app-id = "^(com\\.mitchellh\\.ghostty|kitty|foot|footclient)$";
-        };
-      }
-      {
-        match._props = {
-          app-id = "^(terminal\\.editor)$";
-        };
-      }
-      {
-        match._props = {
-          app-id = "^(terminal\\.fileManager)$";
-        };
-      }
-      {
-        match._props = {
-          app-id = "^(terminal\\.browser)$";
-        };
-      }
-      {
-        match._props = {
           app-id = "^(code)$";
         };
       }
@@ -115,7 +95,6 @@
           app-id = "^(terminal\\.filechooser)$";
         };
       }
-      { opacity = 0.8; }
       { open-floating = true; }
     ];
   }

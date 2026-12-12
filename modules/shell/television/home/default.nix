@@ -14,7 +14,6 @@ let
   colors = config.lib.stylix.colors.withHashtag;
   primaryColor = mylib.theme.getThemePrimaryColor colors config.stylix.base16Scheme;
   stylixTheme = with colors; {
-    background = base00;
     border_fg = base03;
     text_fg = base05;
     dimmed_text_fg = base04;

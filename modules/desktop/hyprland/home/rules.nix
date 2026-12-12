@@ -34,30 +34,6 @@
     }
     {
       match = {
-        class = "^(com\\.mitchellh\\.ghostty|kitty|foot|footclient)$";
-      };
-      opacity = "0.80 0.80";
-    }
-    {
-      match = {
-        class = "^(terminal\\.editor)$";
-      };
-      opacity = "0.80 0.80";
-    }
-    {
-      match = {
-        class = "^(terminal\\.fileManager)$";
-      };
-      opacity = "0.80 0.80";
-    }
-    {
-      match = {
-        class = "^(terminal\\.browser)$";
-      };
-      opacity = "0.80 0.80";
-    }
-    {
-      match = {
         class = "^(code)$";
       };
       opacity = "0.80 0.80";
@@ -78,7 +54,6 @@
       match = {
         class = "^(terminal\\.filechooser)$";
       };
-      opacity = "0.80 0.80";
       float = true;
       size = [
         "(monitor_w*0.8)"
