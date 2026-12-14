@@ -1,4 +1,9 @@
-{ pkgs, meta, ... }:
+{
+  lib,
+  pkgs,
+  meta,
+  ...
+}:
 let
   username = "howl";
 in
@@ -98,8 +103,13 @@ in
     hostName = meta.hostname;
   };
   nix = {
+    optimise = {
+      # 避免定时硬链接替换导致 MicroVM virtiofs 句柄失效
+      automatic = lib.mkForce false;
+    };
     settings = {
       allowed-users = [ username ];
+      auto-optimise-store = true;
     };
   };
   boot = {
