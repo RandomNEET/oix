@@ -29,7 +29,7 @@ in
       terminal = "tmux-256color";
       secureSocket = true;
       extraConfig = ''
-        # Options
+        # Option
         set -s set-clipboard on
         set -g allow-passthrough on
         set -ga update-environment TERM
@@ -43,72 +43,95 @@ in
         set -g status-position bottom
         set -g allow-rename off
 
-        # Tmux binds
-        bind ^X lock-server
-        bind ^C new-window -c "$HOME"
-        bind ^D detach
-        bind H previous-window
-        bind L next-window
-        bind N previous-window
-        bind n next-window
-        bind r command-prompt "rename-window %%"
-        bind R source-file ${config.xdg.configHome}/tmux/tmux.conf
-        bind ^A last-window
-        bind ^W list-windows
-        bind w list-windows
-        bind z resize-pane -Z
-        bind ^L refresh-client
-        bind | split-window
-        bind s split-window -v -c "#{pane_current_path}"
-        bind v split-window -h -c "#{pane_current_path}"
-        bind '"' choose-window
+        # General
+        bind : command-prompt
+        bind C-a send-prefix
+        bind C-l send-keys 'C-l'
+
+        # Session
+        bind d detach-client
+        bind C-d detach-client
+        bind R command-prompt -I "#S" "rename-session -- '%%'"
+
+        # Window
+        bind c new-window -c "#{pane_current_path}"
+        bind C-c new-window -c "#{pane_current_path}"
+        bind C new-window -c "$HOME"
+        bind a last-window
+        bind -r H previous-window
+        bind -r L next-window
+        bind -r n next-window
+        bind -r N previous-window
+        bind w choose-tree -Zw
+        bind C-w choose-tree -Zw
+        bind r command-prompt -I "#W" "rename-window -- '%%'"
+
+        # Pane
+        bind x kill-pane
+        bind \\ split-window -h -c "#{pane_current_path}"
+        bind '-' split-window -v -c "#{pane_current_path}"
         bind h select-pane -L
         bind j select-pane -D
         bind k select-pane -U
         bind l select-pane -R
-        bind -r -T prefix , resize-pane -L 20
-        bind -r -T prefix . resize-pane -R 20
-        bind -r -T prefix - resize-pane -D 7
-        bind -r -T prefix = resize-pane -U 7
-        bind : command-prompt
-        bind * setw synchronize-panes
-        bind c kill-pane
-        bind x swap-pane -D
-        bind S choose-session
-        bind K send-keys "clear"\; send-keys "Enter"
+        bind z resize-pane -Z
+        bind -r M-h resize-pane -L 5
+        bind -r M-j resize-pane -D 5
+        bind -r M-k resize-pane -U 5
+        bind -r M-l resize-pane -R 5
+        bind = select-layout -E
+        bind q display-panes
+        bind '{' swap-pane -U
+        bind '}' swap-pane -D
+        bind '!' break-pane
 
-        # Vi mode
-        bind-key [ copy-mode
-        bind-key -T copy-mode-vi v send-keys -X begin-selection
-        bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+        # Vi copy mode
+        bind '[' copy-mode
+        bind -T copy-mode-vi v send-keys -X begin-selection
+        bind -T copy-mode-vi C-v send-keys -X rectangle-toggle
+        bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+        bind -T copy-mode-vi Y send-keys -X copy-end-of-line-and-cancel
+        bind ']' paste-buffer -p
       ''
       + optionalString themesEnabled ''
+        # Status
         set -g status-style "fg=${colors.base05},bg=default"
         set -wg window-status-style "fg=${colors.base05},bg=default"
         set -wg window-status-current-style "fg=${primaryColor},bg=default"
         set -wg window-status-activity-style "fg=${colors.base05},bg=default"
         set -wg window-status-bell-style "fg=${colors.base00},bg=${colors.base08}"
 
+        # Pane
         set -g pane-border-style "fg=${colors.base01}"
         set -g pane-active-border-style "fg=${primaryColor}"
         set -g display-panes-colour "${colors.base03}"
         set -g display-panes-active-colour "${primaryColor}"
+        set -g display-panes-border-style "fg=${primaryColor},bg=default"
 
-        set -g message-style "fg=${colors.base05},bg=${colors.base01}"
-        set -g message-command-style "fg=${colors.base05},bg=${colors.base01}"
-        set -wg clock-mode-colour "${colors.base0D}"
+        # Tree mode
+        set -wg tree-mode-border-style "fg=${primaryColor},bg=default"
+        set -wg tree-mode-preview-style "fg=#{?#{||:#{&&:#{pane_format},#{pane_active}},#{&&:#{window_format},#{window_active}}},${primaryColor},${colors.base03}},bg=default"
+        set -wg switch-mode-match-style "fg=${colors.base0A},bg=${colors.base02}"
 
+        # Copy mode
         set -wg mode-style "fg=${colors.base05},bg=${colors.base02}"
         set -wg copy-mode-match-style "fg=${colors.base0A},bg=${colors.base02}"
         set -wg copy-mode-current-match-style "fg=${colors.base00},bg=${colors.base0A},bold"
         set -wg copy-mode-mark-style "fg=${colors.base00},bg=${colors.base0E}"
 
+        # Popup
         set -g popup-style "fg=${colors.base05},bg=default"
         set -g popup-border-style "fg=${primaryColor},bg=default"
 
+        # Menu
         set -g menu-style "fg=${colors.base05},bg=default"
         set -g menu-selected-style "fg=${primaryColor},bg=${colors.base02},bold"
         set -g menu-border-style "fg=${primaryColor},bg=default"
+
+        # Message
+        set -g message-style "fg=${colors.base05},bg=${colors.base01}"
+        set -g message-command-style "fg=${colors.base05},bg=${colors.base01}"
+        set -wg clock-mode-colour "${colors.base0D}"
       '';
       plugins = with pkgs.tmuxPlugins; [
         fzf-tmux-url
@@ -177,7 +200,7 @@ in
       enableTmuxIntegration = true;
       enableAlias = true;
       icons = true;
-      tmuxKey = "o";
+      tmuxKey = "s";
       settings = {
         blacklist = [ "scratch" ];
         sort_order = [
