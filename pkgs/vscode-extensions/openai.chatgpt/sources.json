@@ -1,11 +1,11 @@
 {
   "linux-arm64": {
-    "hash": "sha256-2jBHGDUMSaZMxB1+vvBuAD8WOJevmHy4yTWqXIG8RAk=",
-    "version": "26.1209.21055"
+    "hash": "sha256-8b613QYJZHWnHrJtaO5uJ4gsgWxxp75zt15WZY8Xu0E=",
+    "version": "26.1212.32238"
   },
   "linux-x64": {
-    "hash": "sha256-GiNDoSsZ2maBZodr4s6PrJK7aHzQXSgjvJx2fDRLy7I=",
-    "version": "26.1209.21055"
+    "hash": "sha256-oiNAe2YY4cOtgte4mWu+T/nnco54WT0E1Rh7jEhHVHY=",
+    "version": "26.1212.32238"
   },
   "universal": {
     "hash": "sha256-vph8tELxiO9TFYPucSpUKPVkW6gb7pSewugO5dklUns=",
