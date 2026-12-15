@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   xserverEnabled = config.services.xserver.enable;
 in
@@ -6,6 +6,8 @@ in
   services.displayManager.ly = {
     enable = true;
     settings = {
+      # TEMPFIX until nixpkgs nixos-unstable includes PR #601969
+      tty = lib.mkDefault 1;
       waylandsessions = "/etc/ly/sessions/wayland";
       custom_sessions = "/etc/ly/sessions";
       xsessions = if xserverEnabled then "/etc/ly/sessions/x" else null;
