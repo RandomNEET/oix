@@ -10,22 +10,23 @@
         bash
         zsh
         lua
+        python
         c
         cpp
         rust
-        python
         html
         javascript
         typescript
         css
         json
-        ron
-        toml
         yaml
+        toml
+        ron
         markdown
         markdown_inline
         regex
         make
+        just
         diff
         gitcommit
         gitignore

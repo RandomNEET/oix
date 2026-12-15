@@ -23,12 +23,18 @@ in
           "$HOME/.nix-profile"
           "${config.programs.zsh.dotDir}/.zshrc"
         )
-        local sig="''${refs:A}"
+        local -a resolved=()
+        local ref
+        for ref in "''${refs[@]}"; do
+          resolved+=("''${ref:A}")
+        done
+        local sig="''${(F)resolved}"
         [[ -d "$dump_dir" ]] || mkdir -p "$dump_dir"
         autoload -U compinit
         if [[ -f "$dump" && -f "$stamp" && "$(<"$stamp")" == "$sig" ]]; then
           compinit -C -d "$dump"
         else
+          rm -f -- "$dump" "$dump.zwc"
           compinit -d "$dump"
           print -r -- "$sig" >| "$stamp"
           [[ -f "$dump" ]] && zcompile "$dump"

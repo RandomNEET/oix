@@ -24,6 +24,7 @@
     ../../modules/development/git
     ../../modules/development/lazygit
     ../../modules/development/direnv
+    ../../modules/development/just
 
     ../../modules/editor/nixvim
     ../../modules/editor/helix

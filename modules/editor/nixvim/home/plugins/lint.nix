@@ -12,7 +12,7 @@
         cpp = [ "clangtidy" ];
         json = [ "jsonlint" ];
         yaml = [ "yamllint" ];
-        markdownlint = [ "markdownlint" ];
+        markdown = [ "markdownlint" ];
         gitcommit = [ "commitlint" ];
       };
       lazyLoad = {

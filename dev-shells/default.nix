@@ -4,6 +4,7 @@ let
     zsh
     git
     neovim
+    just
   ];
   shellArgs = { inherit pkgs basePackages; };
 in

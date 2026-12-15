@@ -19,6 +19,7 @@
         yamlls.enable = true; # yaml
         taplo.enable = true; # toml
         marksman.enable = true; # markdown
+        just.enable = true; # just
       };
       lazyLoad = {
         enable = true;

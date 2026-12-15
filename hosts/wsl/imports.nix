@@ -8,13 +8,7 @@
 
     ../../modules/shell
 
-    ../../modules/development/git
-    ../../modules/development/delta
-    ../../modules/development/lazygit
-    ../../modules/development/gh
-    ../../modules/development/direnv
-    ../../modules/development/devenv
-    ../../modules/development/glow
+    ../../modules/development
 
     ../../modules/editor/nixvim
 

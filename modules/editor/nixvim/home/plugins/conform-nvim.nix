@@ -59,6 +59,7 @@
           toml = [ "taplo" ];
           markdown = [ "prettier" ];
           make = [ "trim_whitespace" ];
+          just = [ "just" ];
         };
         formatters = {
           injected = {

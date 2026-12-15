@@ -209,6 +209,7 @@
             shfmt.enable = true;
             stylua.enable = true;
             taplo.enable = true;
+            just.enable = true;
           };
           settings = {
             excludes = [
