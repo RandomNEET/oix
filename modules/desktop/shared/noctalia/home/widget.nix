@@ -13,7 +13,7 @@ in
   };
   media = {
     type = "media";
-    title_scroll = "always";
+    title_scroll = "while_playing";
     rotate_album_art = true;
     show_progress = true;
     hide_when_no_media = true;
