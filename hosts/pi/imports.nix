@@ -21,6 +21,7 @@
     ../../modules/virtualisation/distrobox
 
     ../../modules/shell
+
     ../../modules/development
 
     ../../modules/editor/nixvim
