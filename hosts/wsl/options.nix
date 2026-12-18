@@ -2,6 +2,7 @@
   inputs,
   lib,
   pkgs,
+  meta,
   ...
 }:
 let
@@ -39,6 +40,10 @@ in
     };
     mutableUsers = lib.mkForce true;
   };
+  networking = {
+    hostName = meta.hostname;
+  };
+
   boot.loader.systemd-boot.enable = mkForce false;
   networking.wireless.enable = mkForce false;
   security.apparmor.enable = mkForce false;
