@@ -5,7 +5,6 @@
 }:
 lib.mergeAttrsList [
   { csakura = pkgs.callPackage ./csakura { }; }
-  { easycon = pkgs.callPackage ./easycon { }; }
   {
     obsidianPlugins = {
       trash-explorer = pkgs.callPackage ./obsidian-plugins/trash-explorer { };
