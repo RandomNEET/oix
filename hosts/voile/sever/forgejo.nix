@@ -15,6 +15,7 @@ in
           DISABLE_SSH = false;
           SSH_PORT = sshPort;
         };
+        service.DISABLE_REGISTRATION = true;
         session.COOKIE_SECURE = true;
         mailer = {
           ENABLED = true;
