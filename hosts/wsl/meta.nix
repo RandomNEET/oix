@@ -1,4 +1,5 @@
 {
+  hostname = "nixos-wsl";
   system = "x86_64-linux";
   platform = "nixos";
   systemBuilder = "nixpkgs";

@@ -4,7 +4,7 @@
   pkgs,
 }:
 let
-  inherit (lib) optional mkMerge;
+  inherit (lib) mkMerge optional;
   global = {
     mutableUserSettings = true;
     extensions =

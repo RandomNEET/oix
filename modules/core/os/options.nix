@@ -95,7 +95,7 @@ in
       };
       hostname = mkOption {
         type = types.str;
-        description = "Host name of the machine, automatically injected from its directory name under `hosts/`.";
+        description = "Host name of the machine. Defaults to the directory name under `hosts/`.";
       };
       username = mkOption {
         type = types.nullOr types.str;

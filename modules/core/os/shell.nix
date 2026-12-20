@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (lib) mkMerge mkIf;
+  inherit (lib) mkIf mkMerge;
   hasHmBash = mylib.home.hasProgram "bash" config;
   hasHmZsh = mylib.home.hasProgram "zsh" config;
 in

@@ -8,10 +8,10 @@
 }:
 let
   inherit (lib)
-    optionalAttrs
     escapeShellArgs
     getExe
     getExe'
+    optionalAttrs
     ;
   desktopEnabled = osConfig.oix.desktop.enable or false;
   themesEnabled = osConfig.oix.appearance.themes.enable or false;

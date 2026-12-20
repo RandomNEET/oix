@@ -1,6 +1,6 @@
 { lib, ... }:
 let
-  inherit (lib) mkOption mkEnableOption types;
+  inherit (lib) mkEnableOption mkOption types;
 in
 {
   options.programs.firejail = {

@@ -10,10 +10,10 @@
 let
   inherit (lib)
     getBin
-    optionalAttrs
-    mkMerge
-    mkIf
     mkForce
+    mkIf
+    mkMerge
+    optionalAttrs
     ;
   cfg = config.programs.firejail;
   profiles = import ./profiles {

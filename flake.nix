@@ -23,7 +23,6 @@
       url = "github:microvm-nix/microvm.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -114,95 +113,189 @@
   };
 
   outputs =
-    inputs:
+    inputs@{
+      self,
+      nixpkgs,
+      treefmt-nix,
+      ...
+    }:
     let
-      inherit (inputs)
-        self
-        nixpkgs
-        nixpkgs-stable
-        home-manager
-        home-manager-stable
-        treefmt-nix
-        ;
       inherit (self) outputs;
+      inherit (builtins)
+        attrNames
+        filter
+        pathExists
+        readDir
+        ;
+      inherit (nixpkgs) lib;
+      inherit (lib)
+        concatMapAttrs
+        concatMapStringsSep
+        filterAttrs
+        genAttrs
+        mapAttrs
+        mapAttrs'
+        nameValuePair
+        optional
+        ;
 
-      supportedSystems = [
+      forAllSystems = genAttrs [
         "x86_64-linux"
         "aarch64-linux"
       ];
-      forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
-      # Import hosts/<hostname>/meta.nix and inject hostname into the result
-      readHostMeta =
-        hostname:
+      channels = {
+        unstable = {
+          inherit nixpkgs;
+          inherit (inputs) home-manager;
+        };
+        stable = {
+          nixpkgs = inputs.nixpkgs-stable;
+          home-manager = inputs.home-manager-stable;
+        };
+      };
+
+      subdirectories = path: attrNames (filterAttrs (_: type: type == "directory") (readDir path));
+      existingModules = filter pathExists;
+
+      readHost =
+        dir:
+        let
+          path = ./hosts + "/${dir}";
+          usersPath = path + "/users";
+          meta = {
+            hostname = dir;
+            systemBuilder = "nixpkgs";
+            flake = null;
+          }
+          // import (path + "/meta.nix");
+          channel = channels.${meta.channel};
+          mylib = import ./lib { inherit (channel.nixpkgs) lib; };
+        in
         {
-          systemBuilder = "nixpkgs";
-          flake = null;
-        }
-        // import (./hosts + "/${hostname}/meta.nix")
-        // {
-          inherit hostname;
+          inherit path meta channel;
+          users = if pathExists usersPath then subdirectories usersPath else [ ];
+          specialArgs = {
+            inherit
+              inputs
+              outputs
+              mylib
+              meta
+              ;
+          };
+          nixpkgsConfig = {
+            overlays = import ./overlays { inherit inputs mylib; };
+            config.allowUnfree = meta.allowUnfree;
+          };
         };
 
-      # All host directory names that contain a meta.nix file
-      allHosts = builtins.filter (
-        hostname:
-        let
-          hostDir = ./hosts + "/${hostname}";
-        in
-        (builtins.readDir ./hosts).${hostname} == "directory" && builtins.pathExists (hostDir + "/meta.nix")
-      ) (builtins.attrNames (builtins.readDir ./hosts));
-
-      # Usernames declared under hosts/<hostname>/users
-      usersForHost =
-        hostPath:
-        let
-          usersDir = hostPath + "/users";
-        in
-        if builtins.pathExists usersDir then
-          builtins.filter (u: (builtins.readDir usersDir).${u} == "directory") (
-            builtins.attrNames (builtins.readDir usersDir)
-          )
+      # Keep directory paths independent of output names
+      hostDirs = filter (dir: pathExists (./hosts + "/${dir}/meta.nix")) (subdirectories ./hosts);
+      hostsByName = builtins.groupBy (host: host.meta.hostname) (map readHost hostDirs);
+      hosts = mapAttrs (
+        hostname: matches:
+        if builtins.length matches == 1 then
+          builtins.head matches
         else
-          [ ];
+          throw "Duplicate hostname '${hostname}' in ${
+            concatMapStringsSep ", " (host: baseNameOf host.path) matches
+          }"
+      ) hostsByName;
 
-      # Split hosts by platform
-      nixosHosts = builtins.filter (
-        h:
-        (builtins.elem (readHostMeta h).platform [
+      # Standalone Home Manager also needs osConfig
+      systemHosts = filterAttrs (
+        _: host:
+        builtins.elem host.meta.platform [
           "nixos"
           "home-manager"
-        ])
-      ) allHosts;
-      hmHosts = builtins.filter (h: (readHostMeta h).platform == "home-manager") allHosts;
+        ]
+      ) hosts;
+      homeHosts = filterAttrs (_: host: host.meta.platform == "home-manager") hosts;
+      homeUsers = concatMapAttrs (
+        hostname: host:
+        builtins.listToAttrs (
+          map (username: nameValuePair "${username}@${hostname}" { inherit host username; }) host.users
+        )
+      ) homeHosts;
 
-      # User slots scoped to home-manager-only hosts
-      hmUserSlots = nixpkgs.lib.concatLists (
-        map (
-          hostname:
-          let
-            hostPath = ./hosts + "/${hostname}";
-          in
-          map (username: { inherit hostname username; }) (usersForHost hostPath)
-        ) hmHosts
-      );
+      userModules = host: username: existingModules [ (host.path + "/users/${username}/options.nix") ];
 
-      # Select the appropriate nixpkgs, home-manager lib and module by channel
-      selectNixpkgs = meta: if meta.channel == "unstable" then nixpkgs else nixpkgs-stable;
-      selectHmLib =
-        meta: if meta.channel == "unstable" then home-manager.lib else home-manager-stable.lib;
-      selectHmModule =
-        meta:
-        if meta.channel == "unstable" then
-          home-manager.nixosModules.home-manager
-        else
-          home-manager-stable.nixosModules.home-manager;
+      mkUser = host: username: {
+        home = {
+          inherit username;
+          homeDirectory = "/home/${username}";
+          inherit (host.meta) stateVersion;
+        };
+        programs.home-manager.enable = true;
+      };
 
-      coreModulePath = ./modules/core;
+      mkSystem =
+        hostname: host:
+        let
+          inherit (host)
+            path
+            meta
+            channel
+            specialArgs
+            ;
+          builders = {
+            nixpkgs = channel.nixpkgs.lib.nixosSystem;
+            nixos-raspberrypi =
+              args: inputs.nixos-raspberrypi.lib.nixosSystem (args // { inherit (channel) nixpkgs; });
+          };
+          build =
+            builders.${meta.systemBuilder}
+              or (throw "Unknown systemBuilder '${meta.systemBuilder}' for host '${hostname}'");
+        in
+        build {
+          inherit (meta) system;
+          inherit specialArgs;
+          modules = [
+            { nixpkgs = host.nixpkgsConfig; }
+            { system.stateVersion = meta.stateVersion; }
+            ./modules/core
+            channel.home-manager.nixosModules.home-manager
+          ]
+          ++ existingModules [
+            (path + "/imports.nix")
+            (path + "/options.nix")
+            (path + "/hardware-configuration.nix")
+          ]
+          ++ optional (meta.platform == "nixos") {
+            home-manager = {
+              extraSpecialArgs = specialArgs;
+              users = genAttrs host.users (
+                username: mkUser host username // { imports = userModules host username; }
+              );
+            };
+          };
+        };
 
-      mkTreefmtEval =
+      mkHome =
+        _:
+        { host, username }:
+        let
+          inherit (host) meta channel;
+        in
+        channel.home-manager.lib.homeManagerConfiguration {
+          pkgs = import channel.nixpkgs (host.nixpkgsConfig // { inherit (meta) system; });
+          extraSpecialArgs = host.specialArgs // {
+            meta = meta // {
+              inherit username;
+            };
+            osConfig = self.nixosConfigurations.${meta.hostname}.config;
+          };
+          modules = [
+            ./modules/core
+            (mkUser host username)
+          ]
+          ++ existingModules [ (host.path + "/imports.nix") ]
+          ++ userModules host username;
+        };
+
+      treefmt = forAllSystems (
         system:
-        treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
+        (treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
           projectRootFile = "flake.nix";
           programs = {
             nixfmt.enable = true;
@@ -217,181 +310,49 @@
               "**/secrets.yaml"
               "**/package-lock.json"
             ];
-            formatter = {
-              prettier.includes = [ ".jsonc" ];
-            };
+            formatter.prettier.includes = [ ".jsonc" ];
           };
-        };
+        }).config.build
+      );
+    in
+    {
+      nixosConfigurations = mapAttrs mkSystem systemHosts;
+      homeConfigurations = mapAttrs mkHome homeUsers;
 
-      mkNixosConfig =
-        hostname:
-        let
-          hostPath = ./hosts + "/${hostname}";
-          meta = readHostMeta hostname;
-          channel = selectNixpkgs meta;
-          lib = channel.lib;
-          inherit (lib) genAttrs nixosSystem optional;
-          mylib = import ./lib { inherit lib; };
-          hostUsers = usersForHost hostPath;
-          isNixOS = meta.platform == "nixos";
-          mkSystem =
-            if meta.systemBuilder == "nixos-raspberrypi" then
-              args: inputs.nixos-raspberrypi.lib.nixosSystem (args // { nixpkgs = channel; })
-            else if meta.systemBuilder == "nixpkgs" then
-              nixosSystem
-            else
-              throw "Unknown systemBuilder '${meta.systemBuilder}' for host '${hostname}'";
-        in
-        {
-          name = hostname;
-          value = mkSystem {
-            system = meta.system;
-            specialArgs = {
-              inherit
-                inputs
-                outputs
-                mylib
-                meta
-                ;
-            };
-            modules = [
-              {
-                nixpkgs = {
-                  overlays = import ./overlays { inherit inputs mylib; };
-                  config.allowUnfree = meta.allowUnfree;
-                };
-              }
-              { system.stateVersion = meta.stateVersion; }
-              coreModulePath
-              (selectHmModule meta)
-            ]
-            ++ optional (builtins.pathExists (hostPath + "/imports.nix")) (hostPath + "/imports.nix")
-            ++ optional (builtins.pathExists (hostPath + "/options.nix")) (hostPath + "/options.nix")
-            ++ optional (builtins.pathExists (hostPath + "/hardware-configuration.nix")) (
-              hostPath + "/hardware-configuration.nix"
-            )
-            ++ optional isNixOS {
-              home-manager = {
-                users = genAttrs hostUsers (
-                  username:
-                  let
-                    userPath = hostPath + "/users/${username}";
-                  in
-                  {
-                    imports = optional (builtins.pathExists (userPath + "/options.nix")) (userPath + "/options.nix");
-
-                    home = {
-                      username = username;
-                      homeDirectory = "/home/${username}";
-                      stateVersion = meta.stateVersion;
-                    };
-                    programs.home-manager.enable = true;
-                  }
-                );
-                extraSpecialArgs = {
-                  inherit
-                    inputs
-                    outputs
-                    mylib
-                    meta
-                    ;
-                };
-              };
-            };
-          };
-        };
-
-      mkHomeConfig =
-        { hostname, username }:
-        let
-          hostPath = ./hosts + "/${hostname}";
-          userPath = hostPath + "/users/${username}";
-          meta = readHostMeta hostname // {
-            inherit username;
-          };
-          channel = selectNixpkgs meta;
-          lib = channel.lib;
-          inherit (lib) optional;
-          mylib = import ./lib { inherit lib; };
-          pkgs = import channel {
-            inherit (meta) system;
-            overlays = import ./overlays { inherit inputs mylib; };
-            config.allowUnfree = meta.allowUnfree;
-          };
-          osConfig = outputs.nixosConfigurations.${hostname}.config;
-        in
-        {
-          name = "${username}@${hostname}";
-          value = (selectHmLib meta).homeManagerConfiguration {
-            inherit pkgs;
-            extraSpecialArgs = {
-              inherit
-                inputs
-                outputs
-                osConfig
-                mylib
-                meta
-                ;
-            };
-            modules = [
-              coreModulePath
-              {
-                home = {
-                  inherit username;
-                  homeDirectory = "/home/${username}";
-                  stateVersion = meta.stateVersion;
-                };
-                programs.home-manager.enable = true;
-              }
-            ]
-            ++ optional (builtins.pathExists (hostPath + "/imports.nix")) (hostPath + "/imports.nix")
-            ++ optional (builtins.pathExists (userPath + "/options.nix")) (userPath + "/options.nix");
-          };
-        };
-
-      mkDevShells =
+      devShells = forAllSystems (
         system:
         let
-          mylib = import ./lib { inherit (nixpkgs) lib; };
+          mylib = import ./lib { inherit lib; };
           pkgs = import nixpkgs {
             inherit system;
             overlays = import ./overlays { inherit inputs mylib; };
           };
         in
-        import ./dev-shells { inherit pkgs; };
+        import ./dev-shells { inherit pkgs; }
+      );
 
-      mkFormatter = system: (mkTreefmtEval system).config.build.wrapper;
+      formatter = forAllSystems (system: treefmt.${system}.wrapper);
 
-      mkChecks =
+      checks = forAllSystems (
         system:
         let
-          hostsForSystem = builtins.filter (
-            h: (readHostMeta h).system == system && (readHostMeta h).platform == "nixos"
-          ) nixosHosts;
-          slotsForSystem = builtins.filter (s: (readHostMeta s.hostname).system == system) hmUserSlots;
-          treefmtEval = mkTreefmtEval system;
+          systems = filterAttrs (
+            _: host: host.meta.platform == "nixos" && host.meta.system == system
+          ) systemHosts;
+          homes = filterAttrs (_: user: user.host.meta.system == system) homeUsers;
         in
-        nixpkgs.lib.listToAttrs (
-          map (hostname: {
-            name = "nixosConfigurations:${hostname}";
-            value = self.nixosConfigurations.${hostname}.config.system.build.toplevel;
-          }) hostsForSystem
-        )
-        // nixpkgs.lib.listToAttrs (
-          map (slot: {
-            name = "homeConfigurations:${slot.username}@${slot.hostname}";
-            value = self.homeConfigurations."${slot.username}@${slot.hostname}".activationPackage;
-          }) slotsForSystem
-        )
+        mapAttrs' (
+          name: _:
+          nameValuePair "nixosConfigurations:${name}"
+            self.nixosConfigurations.${name}.config.system.build.toplevel
+        ) systems
+        // mapAttrs' (
+          name: _:
+          nameValuePair "homeConfigurations:${name}" self.homeConfigurations.${name}.activationPackage
+        ) homes
         // {
-          formatting = treefmtEval.config.build.check self;
-        };
-    in
-    {
-      nixosConfigurations = nixpkgs.lib.listToAttrs (map mkNixosConfig nixosHosts);
-      homeConfigurations = nixpkgs.lib.listToAttrs (map mkHomeConfig hmUserSlots);
-      devShells = forAllSystems mkDevShells;
-      formatter = forAllSystems mkFormatter;
-      checks = forAllSystems mkChecks;
+          formatting = treefmt.${system}.check self;
+        }
+      );
     };
 }
