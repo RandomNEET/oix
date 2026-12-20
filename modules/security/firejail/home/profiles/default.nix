@@ -51,7 +51,6 @@ let
       blacklist ''${RUNUSER}/secrets.d
       blacklist ''${HOME}/.config/sops
       blacklist ''${HOME}/.config/sops-nix
-      blacklist ''${HOME}/.vault
     '';
   };
 in
