@@ -27,6 +27,7 @@
 
     ../../modules/scripts/oix-init
     ../../modules/scripts/gen-diff
+    ../../modules/scripts/nix-daemon-proxy
 
     ../../modules/appearance/themes
   ];
