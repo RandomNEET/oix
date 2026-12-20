@@ -8,7 +8,7 @@
   ...
 }:
 let
-  inherit (lib) optionalString;
+  inherit (lib) optional optionalString;
   resurrectDir = "${config.xdg.stateHome}/tmux/resurrect";
   resurrectCmdFix = import ./scripts/resurrect-cmd-fix.nix { inherit pkgs resurrectDir; };
   themesEnabled = osConfig.oix.appearance.themes.enable or false;
@@ -209,13 +209,11 @@ in
           "tmuxinator"
           "zoxide"
         ];
-        session = [
-          {
-            name = "oix";
-            path = meta.flake;
-            icon = "";
-          }
-        ];
+        session = optional (meta.flake != null) {
+          name = "oix";
+          path = meta.flake;
+          icon = "";
+        };
       };
     };
   };

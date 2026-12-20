@@ -137,6 +137,7 @@
         hostname:
         {
           systemBuilder = "nixpkgs";
+          flake = null;
         }
         // import (./hosts + "/${hostname}/meta.nix")
         // {
@@ -229,6 +230,7 @@
           meta = readHostMeta hostname;
           channel = selectNixpkgs meta;
           lib = channel.lib;
+          inherit (lib) genAttrs nixosSystem optional;
           mylib = import ./lib { inherit lib; };
           hostUsers = usersForHost hostPath;
           isNixOS = meta.platform == "nixos";
@@ -236,7 +238,7 @@
             if meta.systemBuilder == "nixos-raspberrypi" then
               args: inputs.nixos-raspberrypi.lib.nixosSystem (args // { nixpkgs = channel; })
             else if meta.systemBuilder == "nixpkgs" then
-              lib.nixosSystem
+              nixosSystem
             else
               throw "Unknown systemBuilder '${meta.systemBuilder}' for host '${hostname}'";
         in
@@ -263,22 +265,20 @@
               coreModulePath
               (selectHmModule meta)
             ]
-            ++ lib.optional (builtins.pathExists (hostPath + "/imports.nix")) (hostPath + "/imports.nix")
-            ++ lib.optional (builtins.pathExists (hostPath + "/options.nix")) (hostPath + "/options.nix")
-            ++ lib.optional (builtins.pathExists (hostPath + "/hardware-configuration.nix")) (
+            ++ optional (builtins.pathExists (hostPath + "/imports.nix")) (hostPath + "/imports.nix")
+            ++ optional (builtins.pathExists (hostPath + "/options.nix")) (hostPath + "/options.nix")
+            ++ optional (builtins.pathExists (hostPath + "/hardware-configuration.nix")) (
               hostPath + "/hardware-configuration.nix"
             )
-            ++ lib.optional isNixOS {
+            ++ optional isNixOS {
               home-manager = {
-                users = lib.genAttrs hostUsers (
+                users = genAttrs hostUsers (
                   username:
                   let
                     userPath = hostPath + "/users/${username}";
                   in
                   {
-                    imports = lib.optional (builtins.pathExists (userPath + "/options.nix")) (
-                      userPath + "/options.nix"
-                    );
+                    imports = optional (builtins.pathExists (userPath + "/options.nix")) (userPath + "/options.nix");
 
                     home = {
                       username = username;
@@ -311,6 +311,7 @@
           };
           channel = selectNixpkgs meta;
           lib = channel.lib;
+          inherit (lib) optional;
           mylib = import ./lib { inherit lib; };
           pkgs = import channel {
             inherit (meta) system;
@@ -343,8 +344,8 @@
                 programs.home-manager.enable = true;
               }
             ]
-            ++ lib.optional (builtins.pathExists (hostPath + "/imports.nix")) (hostPath + "/imports.nix")
-            ++ lib.optional (builtins.pathExists (userPath + "/options.nix")) (userPath + "/options.nix");
+            ++ optional (builtins.pathExists (hostPath + "/imports.nix")) (hostPath + "/imports.nix")
+            ++ optional (builtins.pathExists (userPath + "/options.nix")) (userPath + "/options.nix");
           };
         };
 

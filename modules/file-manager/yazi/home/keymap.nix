@@ -1,4 +1,4 @@
-{ meta }:
+{ lib, meta }:
 {
   mgr = {
     prepend_keymap = [
@@ -13,15 +13,14 @@
         run = "toggle_all";
         desc = "Invert selection of all files";
       }
-      # Goto
-      {
-        on = [
-          "g"
-          "n"
-        ];
-        run = "cd ${meta.flake}";
-        desc = "Go to flake";
-      }
-    ];
+    ]
+    ++ lib.optional (meta.flake != null) {
+      on = [
+        "g"
+        "n"
+      ];
+      run = "cd ${meta.flake}";
+      desc = "Go to flake";
+    };
   };
 }

@@ -7,8 +7,11 @@
   meta,
   ...
 }:
+let
+  inherit (lib) mkDefault mkIf mkMerge;
+in
 {
-  programs.yazi = lib.mkMerge [
+  programs.yazi = mkMerge [
     {
       enable = true;
       package = pkgs.yazi.override {
@@ -18,7 +21,7 @@
       enableZshIntegration = true;
       shellWrapperName = "y";
       settings = import ./settings.nix { inherit osConfig mylib; };
-      keymap = import ./keymap.nix { inherit meta; };
+      keymap = import ./keymap.nix { inherit lib meta; };
       theme = import ./theme.nix {
         inherit
           osConfig
@@ -37,7 +40,7 @@
         pkgs
         ;
     })
-    (lib.mkIf config.programs.zoxide.enable {
+    (mkIf config.programs.zoxide.enable {
       initLua = ''
         require("zoxide"):setup({
           update_db = true,
@@ -46,5 +49,5 @@
     })
   ];
 
-  oix.defaults.fileManager = lib.mkDefault "yazi";
+  oix.defaults.fileManager = mkDefault "yazi";
 }

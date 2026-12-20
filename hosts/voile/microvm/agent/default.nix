@@ -23,6 +23,7 @@
             hostname = "voile-agent";
             channel = "unstable";
             stateVersion = "27.05";
+            flake = null;
           };
         };
       };

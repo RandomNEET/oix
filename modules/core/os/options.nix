@@ -89,8 +89,9 @@ in
         '';
       };
       flake = mkOption {
-        type = types.path;
-        description = "Absolute path to the local flake repository checkout on this machine.";
+        type = types.nullOr types.path;
+        default = null;
+        description = "Absolute path to the local flake checkout, or null to disable checkout-dependent integrations.";
       };
       hostname = mkOption {
         type = types.str;

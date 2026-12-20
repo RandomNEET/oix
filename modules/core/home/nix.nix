@@ -4,8 +4,11 @@
   meta,
   ...
 }:
+let
+  inherit (lib) mkIf;
+in
 {
-  nix = lib.mkIf (meta.platform == "home-manager") {
+  nix = mkIf (meta.platform == "home-manager") {
     settings = {
       extra-substituters = [
         "https://mirrors.ustc.edu.cn/nix-channels/store?priority=30"
@@ -19,7 +22,7 @@
         "flakes"
       ];
     };
-    registry = {
+    registry = mkIf (meta.flake != null) {
       oix = {
         to = {
           type = "path";

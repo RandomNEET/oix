@@ -1,4 +1,9 @@
-{ pkgs, meta, ... }:
+{
+  lib,
+  pkgs,
+  meta,
+  ...
+}:
 {
   nix = {
     settings = {
@@ -29,7 +34,7 @@
       persistent = true;
       randomizedDelaySec = "60min";
     };
-    registry = {
+    registry = lib.mkIf (meta.flake != null) {
       oix = {
         to = {
           type = "path";

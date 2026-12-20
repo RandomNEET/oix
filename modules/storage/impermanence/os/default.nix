@@ -7,6 +7,7 @@
 }:
 let
   inherit (lib)
+    mkIf
     optional
     optionals
     ;
@@ -60,7 +61,7 @@ in
     };
   };
   system.activationScripts = {
-    oix-link = {
+    oix-link = mkIf (meta.flake != null) {
       text = ''
         SRC="${meta.flake}"
         DEST="/etc/nixos"
