@@ -1,13 +1,25 @@
 { config, lib, ... }:
 {
-  programs.nixvim = lib.mkIf config.programs.tmux.enable {
-    plugins.tmux-navigator = {
+  programs.nixvim.plugins.tmux-navigator = lib.mkIf config.programs.tmux.enable {
+    enable = true;
+    lazyLoad = {
       enable = true;
-      lazyLoad = {
-        enable = true;
-        settings = {
-          event = "DeferredUIEnter";
-        };
+      settings = {
+        cmd = [
+          "TmuxNavigateLeft"
+          "TmuxNavigateDown"
+          "TmuxNavigateUp"
+          "TmuxNavigateRight"
+          "TmuxNavigatePrevious"
+        ];
+        event = "TermEnter";
+        keys = [
+          "<C-h>"
+          "<C-j>"
+          "<C-k>"
+          "<C-l>"
+          "<C-\\>"
+        ];
       };
     };
   };

@@ -76,6 +76,17 @@ in
       lazyLoad = {
         enable = true;
         settings = {
+          cmd = [
+            "BufferLineTogglePin"
+            "BufferLineGroupClose"
+            "BufferLineCloseRight"
+            "BufferLineCloseLeft"
+            "BufferLineCyclePrev"
+            "BufferLineCycleNext"
+            "BufferLineMovePrev"
+            "BufferLineMoveNext"
+            "BufferLinePick"
+          ];
           event = [
             "BufReadPost"
             "BufNewFile"

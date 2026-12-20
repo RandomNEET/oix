@@ -1,3 +1,4 @@
+{ config, lib, ... }:
 {
   programs.nixvim = {
     globals.mapleader = " "; # space
@@ -17,6 +18,14 @@
         action = "<cmd>w<cr>";
         options = {
           desc = "Save file";
+        };
+      }
+      {
+        mode = "x";
+        key = "jk";
+        action = "<Esc>";
+        options = {
+          desc = "Exit visual mode";
         };
       }
 
@@ -97,44 +106,6 @@
         action = "$";
         options = {
           desc = "Go to Line End";
-        };
-      }
-
-      # Window navigation (Ctrl + hjkl)
-      {
-        mode = "n";
-        key = "<C-h>";
-        action = "<C-w>h";
-        options = {
-          remap = true;
-          desc = "Go to Left Window";
-        };
-      }
-      {
-        mode = "n";
-        key = "<C-j>";
-        action = "<C-w>j";
-        options = {
-          remap = true;
-          desc = "Go to Lower Window";
-        };
-      }
-      {
-        mode = "n";
-        key = "<C-k>";
-        action = "<C-w>k";
-        options = {
-          remap = true;
-          desc = "Go to Upper Window";
-        };
-      }
-      {
-        mode = "n";
-        key = "<C-l>";
-        action = "<C-w>l";
-        options = {
-          remap = true;
-          desc = "Go to Right Window";
         };
       }
 
@@ -225,38 +196,6 @@
       # Buffer management
       {
         mode = "n";
-        key = "<S-h>";
-        action = "<cmd>bprevious<cr>";
-        options = {
-          desc = "Prev Buffer";
-        };
-      }
-      {
-        mode = "n";
-        key = "<S-l>";
-        action = "<cmd>bnext<cr>";
-        options = {
-          desc = "Next Buffer";
-        };
-      }
-      {
-        mode = "n";
-        key = "[b";
-        action = "<cmd>bprevious<cr>";
-        options = {
-          desc = "Prev Buffer";
-        };
-      }
-      {
-        mode = "n";
-        key = "]b";
-        action = "<cmd>bnext<cr>";
-        options = {
-          desc = "Next Buffer";
-        };
-      }
-      {
-        mode = "n";
         key = "<leader>bb";
         action = "<cmd>e #<cr>";
         options = {
@@ -269,14 +208,6 @@
         action = "<cmd>e #<cr>";
         options = {
           desc = "Switch to Other Buffer";
-        };
-      }
-      {
-        mode = "n";
-        key = "<leader>bd";
-        action = "<cmd>bdelete<cr>";
-        options = {
-          desc = "Delete Buffer";
         };
       }
       {
@@ -423,6 +354,45 @@
         action = "<cmd>tabedit %<cr>";
         options = {
           desc = "Open Current File in New Tab";
+        };
+      }
+    ]
+    ++ lib.optionals (!config.programs.tmux.enable) [
+      # Window navigation (Ctrl + hjkl)
+      {
+        mode = "n";
+        key = "<C-h>";
+        action = "<C-w>h";
+        options = {
+          remap = true;
+          desc = "Go to Left Window";
+        };
+      }
+      {
+        mode = "n";
+        key = "<C-j>";
+        action = "<C-w>j";
+        options = {
+          remap = true;
+          desc = "Go to Lower Window";
+        };
+      }
+      {
+        mode = "n";
+        key = "<C-k>";
+        action = "<C-w>k";
+        options = {
+          remap = true;
+          desc = "Go to Upper Window";
+        };
+      }
+      {
+        mode = "n";
+        key = "<C-l>";
+        action = "<C-w>l";
+        options = {
+          remap = true;
+          desc = "Go to Right Window";
         };
       }
     ];

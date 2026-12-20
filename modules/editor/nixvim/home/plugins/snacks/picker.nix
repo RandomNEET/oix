@@ -56,14 +56,6 @@ in
           desc = "Notification History";
         };
       }
-      {
-        mode = "n";
-        key = "<leader>e";
-        action = "<cmd>lua require('snacks').explorer()<cr>";
-        options = {
-          desc = "File Explorer";
-        };
-      }
 
       # Find
       {

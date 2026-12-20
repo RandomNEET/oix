@@ -64,9 +64,8 @@
         enable = true;
         settings = {
           event = [
-            "BufReadPost"
-            "BufNewFile"
-            "BufWritePre"
+            "InsertEnter"
+            "CmdlineEnter"
           ];
         };
       };

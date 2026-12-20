@@ -6,7 +6,14 @@
       lazyLoad = {
         enable = true;
         settings = {
-          cmd = "LazyGit";
+          cmd = [
+            "LazyGit"
+            "LazyGitLog"
+            "LazyGitCurrentFile"
+            "LazyGitFilter"
+            "LazyGitFilterCurrentFile"
+            "LazyGitConfig"
+          ];
         };
       };
     };

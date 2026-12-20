@@ -1,12 +1,24 @@
 { pkgs, ... }:
 {
   programs.nixvim = {
-    extraPlugins = with pkgs.vimPlugins; [ vim-obsession ];
+    extraPlugins = [
+      {
+        plugin = pkgs.vimPlugins.vim-obsession;
+        optional = true;
+      }
+    ];
+    plugins.lz-n.plugins = [
+      {
+        __unkeyed-1 = "vim-obsession";
+        cmd = "Obsession";
+        event = "SessionLoadPost";
+      }
+    ];
     keymaps = [
       {
         mode = "n";
         key = "<leader>sr";
-        action = ":Obsess<cr>";
+        action = "<cmd>Obsession<cr>";
         options = {
           desc = "Toggle session recording";
           silent = true;

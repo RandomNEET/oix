@@ -14,6 +14,7 @@ in
     viAlias = true;
     vimAlias = true;
     defaultEditor = config.oix.defaults.editor == "nvim";
+    luaLoader.enable = true;
 
     opts = {
       # UI

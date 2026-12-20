@@ -1,90 +1,88 @@
 {
-  programs.nixvim = {
-    plugins.flash = {
+  programs.nixvim.plugins.flash = {
+    enable = true;
+    lazyLoad = {
       enable = true;
-      lazyLoad = {
-        enable = true;
-        settings = {
-          event = "DeferredUIEnter";
-        };
+      settings = {
+        keys =
+          map
+            (key: {
+              __unkeyed-1 = key;
+              mode = [
+                "n"
+                "x"
+                "o"
+              ];
+            })
+            [
+              "f"
+              "F"
+              "t"
+              "T"
+            ]
+          ++ [
+            {
+              __unkeyed-1 = "s";
+              __unkeyed-2 = "<cmd>lua require('flash').jump()<cr>";
+              mode = [
+                "n"
+                "x"
+                "o"
+              ];
+              desc = "Flash";
+            }
+            {
+              __unkeyed-1 = "S";
+              __unkeyed-2 = "<cmd>lua require('flash').treesitter()<cr>";
+              mode = [
+                "n"
+                "x"
+                "o"
+              ];
+              desc = "Flash Treesitter";
+            }
+            {
+              __unkeyed-1 = "r";
+              __unkeyed-2 = "<cmd>lua require('flash').remote()<cr>";
+              mode = "o";
+              desc = "Remote Flash";
+            }
+            {
+              __unkeyed-1 = "R";
+              __unkeyed-2 = "<cmd>lua require('flash').treesitter_search()<cr>";
+              mode = [
+                "o"
+                "x"
+              ];
+              desc = "Treesitter Search";
+            }
+            {
+              __unkeyed-1 = "<c-s>";
+              __unkeyed-2 = "<cmd>lua require('flash').toggle()<cr>";
+              mode = "c";
+              desc = "Toggle Flash Search";
+            }
+            {
+              __unkeyed-1 = "<c-space>";
+              __unkeyed-2.__raw = ''
+                function()
+                  require("flash").treesitter({
+                    actions = {
+                      ["<c-space>"] = "next",
+                      ["<BS>"] = "prev"
+                    }
+                  })
+                end
+              '';
+              mode = [
+                "n"
+                "x"
+                "o"
+              ];
+              desc = "Treesitter Incremental Selection";
+            }
+          ];
       };
     };
-    keymaps = [
-      # Flash Navigation
-      {
-        mode = [
-          "n"
-          "x"
-          "o"
-        ];
-        key = "s";
-        action = "<cmd>lua require('flash').jump()<cr>";
-        options = {
-          desc = "Flash";
-        };
-      }
-      {
-        mode = [
-          "n"
-          "o"
-          "x"
-        ];
-        key = "S";
-        action = "<cmd>lua require('flash').treesitter()<cr>";
-        options = {
-          desc = "Flash Treesitter";
-        };
-      }
-      {
-        mode = "o";
-        key = "r";
-        action = "<cmd>lua require('flash').remote()<cr>";
-        options = {
-          desc = "Remote Flash";
-        };
-      }
-      {
-        mode = [
-          "o"
-          "x"
-        ];
-        key = "R";
-        action = "<cmd>lua require('flash').treesitter_search()<cr>";
-        options = {
-          desc = "Treesitter Search";
-        };
-      }
-      {
-        mode = "c";
-        key = "<c-s>";
-        action = "<cmd>lua require('flash').toggle()<cr>";
-        options = {
-          desc = "Toggle Flash Search";
-        };
-      }
-
-      # Simulate nvim-treesitter incremental selection
-      {
-        mode = [
-          "n"
-          "o"
-          "x"
-        ];
-        key = "<c-space>";
-        action.__raw = ''
-          function()
-            require("flash").treesitter({
-              actions = {
-                ["<c-space>"] = "next",
-                ["<BS>"] = "prev"
-              }
-            }) 
-          end
-        '';
-        options = {
-          desc = "Treesitter Incremental Selection";
-        };
-      }
-    ];
   };
 }

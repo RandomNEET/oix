@@ -7,12 +7,6 @@
         need = 1;
         branch = true;
       };
-      lazyLoad = {
-        enable = true;
-        settings = {
-          event = "BufReadPre";
-        };
-      };
     };
     keymaps = [
       {

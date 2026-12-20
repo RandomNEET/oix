@@ -1,7 +1,7 @@
 {
   programs.nixvim = {
     extraConfigLua = ''
-      vim.cmd("packadd nvim.undotree")
+      require("lz.n").load({ { "nvim.undotree", cmd = "Undotree" } })
     '';
     keymaps = [
       {

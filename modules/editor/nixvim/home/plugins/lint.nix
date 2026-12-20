@@ -18,11 +18,7 @@
       lazyLoad = {
         enable = true;
         settings = {
-          event = [
-            "BufReadPost"
-            "BufNewFile"
-            "BufWritePre"
-          ];
+          event = "BufWritePre";
         };
       };
     };

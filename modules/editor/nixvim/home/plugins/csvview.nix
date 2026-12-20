@@ -14,6 +14,11 @@
       lazyLoad = {
         enable = true;
         settings = {
+          cmd = [
+            "CsvViewEnable"
+            "CsvViewDisable"
+            "CsvViewToggle"
+          ];
           ft = "csv";
         };
       };
