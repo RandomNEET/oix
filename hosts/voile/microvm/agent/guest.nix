@@ -98,6 +98,7 @@
     users = {
       howl = {
         isNormalUser = true;
+        linger = true;
         uid = 1000;
         extraGroups = [ "wheel" ];
         shell = pkgs.zsh;

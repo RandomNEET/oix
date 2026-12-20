@@ -12,9 +12,53 @@
   };
   programs = {
     home-manager.enable = true;
+    zsh.envExtra = ''
+      export DISPLAY=:99
+      export XAUTHORITY="$XDG_RUNTIME_DIR/agent.Xauthority"
+    '';
+  };
+  systemd.user.services.xvfb = {
+    Unit.Description = "Virtual X server for the agent clipboard";
+    Service = {
+      ExecStart = pkgs.writeShellScript "start-xvfb" ''
+        set -eu
+        umask 077
+        auth="$XDG_RUNTIME_DIR/agent.Xauthority"
+        ${pkgs.coreutils}/bin/touch "$auth"
+        ${pkgs.xauth}/bin/xauth -f "$auth" add :99 . "$(${pkgs.util-linux}/bin/mcookie)"
+        # 避免常见截图触发 xclip 的 INCR 分块传输
+        exec ${pkgs.xvfb}/bin/Xvfb :99 -screen 0 640x480x24 -maxbigreqsize 127 -nolisten tcp -auth "$auth"
+      '';
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "default.target" ];
   };
   home = {
-    packages = with pkgs; [ deepseek-harness ];
+    packages = with pkgs; [
+      deepseek-harness
+      xclip
+      (writeShellApplication {
+        name = "clip-png";
+        runtimeInputs = [
+          coreutils
+          systemd
+        ];
+        text = ''
+          image=$(mktemp "$XDG_RUNTIME_DIR/clipboard.XXXXXXXX")
+          trap 'rm -f "$image"' EXIT
+          cat > "$image"
+          if [[ $(od -An -tx1 -N8 "$image") != " 89 50 4e 47 0d 0a 1a 0a" ]]; then
+            echo "Expected PNG data on stdin" >&2
+            exit 1
+          fi
+
+          systemd-run --user --quiet --collect --service-type=exec \
+            --setenv=DISPLAY=:99 --setenv=XAUTHORITY="$XDG_RUNTIME_DIR/agent.Xauthority" \
+            --property="StandardInput=file:$image" \
+            ${xclip}/bin/xclip -quiet -selection clipboard -in -target image/png
+        '';
+      })
+    ];
     preferXdgDirectories = true;
     username = "howl";
     homeDirectory = "/home/howl";
