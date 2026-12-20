@@ -1,6 +1,7 @@
 { inputs, ... }:
 {
   imports = [ inputs.nix-flatpak.homeManagerModules.nix-flatpak ];
+
   services.flatpak = {
     enable = true;
     update = {
@@ -10,5 +11,6 @@
         onCalendar = "weekly";
       };
     };
+    uninstallUnused = true;
   };
 }
