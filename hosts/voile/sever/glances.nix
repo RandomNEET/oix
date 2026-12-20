@@ -1,13 +1,11 @@
 {
   services.glances = {
     enable = true;
-    openFirewall = true;
     port = 61208;
     extraArgs = [
       "--webserver"
       "--bind"
-      "0.0.0.0"
+      "127.0.0.1"
     ];
   };
-  networking.firewall.allowedTCPPorts = [ 61208 ];
 }
