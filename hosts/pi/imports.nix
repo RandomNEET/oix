@@ -36,6 +36,7 @@
     ../../modules/browser/w3m
 
     ../../modules/ai/antigravity-cli
+    ../../modules/ai/claude-code
     ../../modules/ai/codex
     ../../modules/ai/opencode
     ../../modules/ai/pi-coding-agent

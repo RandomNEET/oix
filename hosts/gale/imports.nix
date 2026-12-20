@@ -43,11 +43,6 @@
     ../../modules/browser/chromium
     ../../modules/browser/w3m
 
-    ../../modules/ai/antigravity-cli
-    ../../modules/ai/codex
-    ../../modules/ai/opencode
-    ../../modules/ai/pi-coding-agent
-
     ../../modules/media/mpv
     ../../modules/media/swayimg
     ../../modules/media/obs-studio
