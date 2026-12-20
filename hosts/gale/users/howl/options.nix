@@ -223,7 +223,6 @@ rec {
         "org.torproject.torbrowser-launcher"
         "com.qq.QQ"
         "com.tencent.WeChat"
-        "com.rustdesk.RustDesk"
       ];
     };
     mbsync = {
