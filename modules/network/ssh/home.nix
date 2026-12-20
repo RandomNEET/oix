@@ -9,5 +9,6 @@
         ControlPersist = "10m";
       };
     };
+    includes = [ "config.d/*.conf" ];
   };
 }

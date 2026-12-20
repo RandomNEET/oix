@@ -7,13 +7,6 @@
     };
   };
 
-  programs = {
-    ssh = {
-      includes = [ "config.d/*.conf" ];
-    };
-  };
-
-  xdg = {
     userDirs = {
       enable = true;
       desktop = "${config.home.homeDirectory}/dsk";
