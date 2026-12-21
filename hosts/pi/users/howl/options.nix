@@ -70,6 +70,18 @@ rec {
           identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/voile";
           addKeysToAgent = "yes";
         };
+        voile-syncer = {
+          hostname = "voile.local";
+          user = "syncer";
+          identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/voile-syncer";
+          identitiesOnly = true;
+        };
+        voile-syncer-ts = {
+          hostname = "voile";
+          user = "syncer";
+          identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/voile-syncer";
+          identitiesOnly = true;
+        };
         voile-agent = {
           hostname = "127.0.0.1";
           port = 2200;
@@ -260,6 +272,7 @@ rec {
       "ssh/zenith".sopsFile = ./secrets.yaml;
       "ssh/gale".sopsFile = ./secrets.yaml;
       "ssh/voile".sopsFile = ./secrets.yaml;
+      "ssh/voile-syncer".sopsFile = ./secrets.yaml;
       "mcp/context7".sopsFile = ./secrets.yaml;
       "mcp/github".sopsFile = ./secrets.yaml;
       "email/RandomNEET/password".sopsFile = ./secrets.yaml;

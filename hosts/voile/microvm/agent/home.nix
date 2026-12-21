@@ -11,6 +11,10 @@
     };
   };
   programs = {
+    git.ignores = [
+      ".tmuxinator.yml"
+      ".tmuxinator.yaml"
+    ];
     home-manager.enable = true;
     zsh.envExtra = ''
       export DISPLAY=:99

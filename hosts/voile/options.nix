@@ -6,6 +6,7 @@
 }:
 let
   username = "howl";
+  syncDir = "/home/syncer/sync";
 in
 {
   oix = {
@@ -29,7 +30,14 @@ in
       autologinOnce = true;
     };
     openssh = {
-      authorizedKeysFiles = [ "/run/secrets/ssh/${username}@${meta.hostname}" ];
+      authorizedKeysFiles = [ "/run/secrets/ssh/%u@${meta.hostname}" ];
+      extraConfig = ''
+        Match User syncer
+          DisableForwarding yes
+          PermitTTY no
+          ForceCommand ${pkgs.rrsync}/bin/rrsync ${syncDir}
+        Match all
+      '';
     };
     tailscale = {
       authKeyFile = "/run/secrets/tailscale";
@@ -40,6 +48,7 @@ in
     };
   };
   systemd = {
+    tmpfiles.rules = [ "d ${syncDir} 0755 syncer syncer -" ];
     services = {
       xray = {
         after = [
@@ -86,6 +95,15 @@ in
         ];
         shell = pkgs.zsh;
       };
+      syncer = {
+        isNormalUser = true;
+        group = "syncer";
+        homeMode = "0700";
+        packages = [ pkgs.rsync ];
+      };
+    };
+    groups = {
+      syncer = { };
     };
   };
   networking = {
@@ -130,6 +148,10 @@ in
       "ssh/${username}@${meta.hostname}" = {
         sopsFile = ./secrets.yaml;
         owner = username;
+      };
+      "ssh/syncer@${meta.hostname}" = {
+        sopsFile = ./secrets.yaml;
+        owner = "syncer";
       };
       xray.sopsFile = ./secrets.yaml;
       tailscale.sopsFile = ./secrets.yaml;

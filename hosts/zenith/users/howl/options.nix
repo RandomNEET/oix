@@ -52,11 +52,11 @@ rec {
           identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/voile";
           addKeysToAgent = "yes";
         };
-        pi = {
-          hostname = "pi.local";
-          user = "howl";
-          identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/pi";
-          addKeysToAgent = "yes";
+        voile-syncer = {
+          hostname = "voile.local";
+          user = "syncer";
+          identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/voile-syncer";
+          identitiesOnly = true;
         };
         voile-agent = {
           hostname = "127.0.0.1";
@@ -65,6 +65,12 @@ rec {
           proxyJump = "voile";
           identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/voile";
           HostKeyAlias = "voile-agent";
+        };
+        pi = {
+          hostname = "pi.local";
+          user = "howl";
+          identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/pi";
+          addKeysToAgent = "yes";
         };
       };
     };
@@ -329,6 +335,7 @@ rec {
       "ssh/defnothowl-howl".sopsFile = ./secrets.yaml;
       "ssh/gale".sopsFile = ./secrets.yaml;
       "ssh/voile".sopsFile = ./secrets.yaml;
+      "ssh/voile-syncer".sopsFile = ./secrets.yaml;
       "ssh/pi".sopsFile = ./secrets.yaml;
       "mcp/context7".sopsFile = ./secrets.yaml;
       "mcp/github".sopsFile = ./secrets.yaml;

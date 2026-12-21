@@ -59,7 +59,7 @@ in
       configFile = "/run/secrets/dae";
     };
     openssh = {
-      authorizedKeysFiles = [ "/run/secrets/ssh/${username}@${meta.hostname}" ];
+      authorizedKeysFiles = [ "/run/secrets/ssh/%u@${meta.hostname}" ];
     };
     btrfs = {
       autoScrub = {
