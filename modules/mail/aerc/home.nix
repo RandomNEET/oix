@@ -33,7 +33,13 @@ in
 {
   programs.aerc = {
     enable = true;
-    extraBinds = import ./binds.nix;
+    includeDefaultBinds = true;
+    extraBinds = {
+      messages = {
+        q = ":quit<Enter>";
+        R = ":check-mail<Enter>";
+      };
+    };
     extraConfig = {
       general = {
         unsafe-accounts-conf = "true";
