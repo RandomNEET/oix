@@ -7,7 +7,7 @@
     ../shared/xdg
     ../shared/noctalia
     ../shared/fcitx5
-    ../shared/udisks
+    ../shared/storage
     ../shared/packages
     ../shared/flatpak
     ../shared/wallpaper

@@ -1,18 +1,20 @@
-{ lib, pkgs, ... }:
+{
+  osConfig,
+  lib,
+  pkgs,
+  ...
+}:
 let
   thunar = pkgs.thunar.override {
-    thunarPlugins = with pkgs; [
-      thunar-archive-plugin
-      thunar-volman
-    ];
+    thunarPlugins = import ./plugins.nix pkgs;
   };
 in
 {
-  home.packages = with pkgs; [
+  home.packages = lib.optionals (!osConfig.programs.thunar.enable) [
     thunar
-    gvfs
-    tumbler
-    xfconf
+    pkgs.gvfs
+    pkgs.tumbler
+    pkgs.xfconf
   ];
 
   oix.defaults.fileManager = lib.mkDefault "thunar";

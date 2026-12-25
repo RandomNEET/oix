@@ -33,6 +33,7 @@
     ../../modules/editor/vscode
 
     ../../modules/file-manager/yazi
+    ../../modules/file-manager/thunar
 
     ../../modules/terminal/ghostty
 

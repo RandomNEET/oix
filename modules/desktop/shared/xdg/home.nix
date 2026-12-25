@@ -17,18 +17,13 @@ in
       xdgOpenUsePortal = true;
       extraPortals =
         with pkgs;
-        [
-          xdg-desktop-portal-gtk
-        ]
+        [ xdg-desktop-portal-gtk ]
         ++ optional useTermFileChooser xdg-desktop-portal-termfilechooser
-        ++ optional config.wayland.windowManager.hyprland.enable xdg-desktop-portal-hyprland
         ++ optional (config.wayland.windowManager.mango.enable or false) xdg-desktop-portal-wlr
         ++ optional (config.programs.plasma.enable or false) kdePackages.xdg-desktop-portal-kde;
       configPackages =
         with pkgs;
-        [
-          xdg-desktop-portal-gtk
-        ]
+        [ xdg-desktop-portal-gtk ]
         ++ optional useTermFileChooser xdg-desktop-portal-termfilechooser
         ++ optional config.wayland.windowManager.hyprland.enable xdg-desktop-portal-hyprland
         ++ optional (config.wayland.windowManager.mango.enable or false) xdg-desktop-portal-wlr
@@ -40,7 +35,6 @@ in
         // optionalAttrs useTermFileChooser {
           "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
         };
-
       }
       // optionalAttrs config.wayland.windowManager.hyprland.enable {
         hyprland = {

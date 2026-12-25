@@ -1,4 +1,5 @@
 {
+  osConfig,
   config,
   lib,
   mylib,
@@ -263,7 +264,10 @@ in
       message = "oix.defaults.fileManager is set to 'superfile', but modules/file-manager/superfile is not imported.";
     }
     {
-      assertion = cfg.fileManager != "thunar" || mylib.pkgs.hasHomePackage "thunar" config;
+      assertion =
+        cfg.fileManager != "thunar"
+        || osConfig.programs.thunar.enable
+        || mylib.pkgs.hasHomePackage "thunar" config;
       message = "oix.defaults.fileManager is set to 'thunar', but modules/file-manager/thunar is not imported.";
     }
     {
