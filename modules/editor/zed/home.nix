@@ -20,7 +20,6 @@
       languages = {
         Nix = {
           language_servers = [ "nil" ];
-          format_on_save = "on";
           formatter.external.command = lib.getExe pkgs.nixfmt;
         };
       };
@@ -40,10 +39,15 @@
       # Editor
       auto_signature_help = true;
       completion_menu_item_kind = "symbol";
+      format_on_save = "on";
       indent_guides.coloring = "indent_aware";
       semantic_tokens = "combined";
       vertical_scroll_margin = 8;
       which_key.enabled = true;
+
+      # Files
+      remove_trailing_whitespace_on_save = true;
+      ensure_final_newline_on_save = true;
 
       # Search
       use_smartcase_search = true;

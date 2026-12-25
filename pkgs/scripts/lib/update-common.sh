@@ -43,14 +43,6 @@ update_validate_hash() {
 	[[ $1 =~ ^sha256-[A-Za-z0-9+/]{43}=$ ]] || fail "Invalid SHA-256 SRI hash"
 }
 
-update_host_vscode_platform() {
-	case "$(uname -m)" in
-	x86_64) printf 'linux-x64\n' ;;
-	aarch64 | arm64) printf 'linux-arm64\n' ;;
-	*) printf '\n' ;;
-	esac
-}
-
 update_format_bytes() {
 	awk -v b="${1:-0}" 'BEGIN {
 		if (b < 0) b = 0
@@ -143,10 +135,6 @@ update_git_commit() {
 	git -C "$TARGET_DIR" --literal-pathspecs commit --only \
 		-m "$message" -- "$@" ||
 		fail 'Git commit failed; updated files have been retained'
-}
-
-update_sources_version() {
-	jq -r '[.[].version] | unique | sort_by(split(".") | map(tonumber)) | join(", ")' "$1"
 }
 
 # Terminate active background curl process and clear TTY progress line
