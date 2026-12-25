@@ -9,6 +9,7 @@ in
         types.enum [
           "nvim"
           "helix"
+          "zed"
           "vscode"
         ]
       );

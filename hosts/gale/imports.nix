@@ -31,6 +31,7 @@
 
     ../../modules/editor/nixvim
     ../../modules/editor/helix
+    ../../modules/editor/zed
     ../../modules/editor/vscode
 
     ../../modules/file-manager/yazi

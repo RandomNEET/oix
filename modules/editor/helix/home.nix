@@ -9,6 +9,7 @@
   programs.helix = {
     enable = true;
     defaultEditor = config.oix.defaults.editor == "helix";
+
     settings = {
       editor = {
         default-yank-register = "+";
@@ -32,6 +33,7 @@
         };
       };
     };
+
     extraPackages = with pkgs; [
       bash-language-server # bash
       clang-tools # c/cpp

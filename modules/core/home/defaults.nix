@@ -79,12 +79,18 @@ let
 
   editor =
     let
-      isTerminal = !(builtins.elem cfg.editor [ "vscode" ]);
+      isTerminal =
+        !(builtins.elem cfg.editor [
+          "zed"
+          "vscode"
+        ]);
       exe =
         if cfg.editor == "nvim" then
           "nvim"
         else if cfg.editor == "helix" then
           "hx"
+        else if cfg.editor == "zed" then
+          "zeditor"
         else if cfg.editor == "vscode" then
           "code"
         else
@@ -94,11 +100,13 @@ let
           getExe config.programs.nixvim.build.package
         else if cfg.editor == "helix" then
           getExe config.programs.helix.package
+        else if cfg.editor == "zed" then
+          getExe config.programs.zed-editor.package
         else if cfg.editor == "vscode" then
           getExe' config.programs.vscode.package "code"
         else
           null;
-      args = if cfg.editor == "vscode" then [ "--wait" ] else [ ];
+      args = if isTerminal then [ ] else [ "--wait" ];
       sandboxArgs =
         args
         ++ (
@@ -237,6 +245,10 @@ in
     {
       assertion = cfg.editor != "helix" || config.programs.helix.enable;
       message = "oix.defaults.editor is set to 'helix', but modules/editor/helix is not imported.";
+    }
+    {
+      assertion = cfg.editor != "zed" || config.programs.zed-editor.enable;
+      message = "oix.defaults.editor is set to 'zed', but modules/editor/zed is not imported.";
     }
     {
       assertion = cfg.editor != "vscode" || config.programs.vscode.enable;
