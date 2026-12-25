@@ -69,11 +69,17 @@ in
         '';
       });
     }
-    // optionalAttrs desktopEnabled {
-      wl-clipboard = pkgs.yaziPlugins.wl-clipboard;
-    }
     // optionalAttrs config.programs.lazygit.enable {
       lazygit = pkgs.yaziPlugins.lazygit;
+    }
+    // optionalAttrs osConfig.services.gvfs.enable {
+      gvfs = {
+        package = pkgs.yaziPlugins.gvfs;
+        setup = true;
+      };
+    }
+    // optionalAttrs desktopEnabled {
+      wl-clipboard = pkgs.yaziPlugins.wl-clipboard;
     };
   settings = {
     plugin = {
@@ -251,14 +257,6 @@ in
           desc = "Maximize or restore the preview pane";
         }
       ]
-      ++ optionals desktopEnabled [
-        # wl-clipboard
-        {
-          on = "Y";
-          run = "plugin wl-clipboard";
-          desc = "Copy to system clipboard";
-        }
-      ]
       ++ optionals config.programs.lazygit.enable [
         # lazygit
         {
@@ -269,6 +267,49 @@ in
           run = "plugin lazygit";
           desc = "run lazygit";
         }
+      ]
+      ++ optionals osConfig.services.gvfs.enable [
+        # gvfs
+        {
+          on = [
+            "g"
+            "m"
+          ];
+          run = "plugin gvfs -- jump-to-device";
+          desc = "Jump to a mounted device";
+        }
+        {
+          on = [
+            "g"
+            "M"
+          ];
+          run = "plugin gvfs -- select-then-mount --jump";
+          desc = "Mount a device and jump to it";
+        }
+        {
+          on = [
+            "g"
+            "u"
+          ];
+          run = "plugin gvfs -- select-then-unmount";
+          desc = "Unmount a device";
+        }
+        {
+          on = [
+            "g"
+            "e"
+          ];
+          run = "plugin gvfs -- select-then-unmount --eject";
+          desc = "Eject a device";
+        }
+      ]
+      ++ optionals desktopEnabled [
+        # wl-clipboard
+        {
+          on = "<A-y>";
+          run = "plugin wl-clipboard";
+          desc = "Copy to system clipboard";
+        }
       ];
     };
   };
@@ -277,6 +318,10 @@ in
     [
       # mediainfo
       mediainfo
+    ]
+    ++ optionals osConfig.services.gvfs.enable [
+      # gvfs
+      glib
     ]
     ++ optionals desktopEnabled [
       # wl-clipboard
