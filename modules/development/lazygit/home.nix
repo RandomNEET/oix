@@ -10,24 +10,25 @@
     enableBashIntegration = true;
     enableZshIntegration = true;
     settings = {
-      gui = {
-        nerdFontsVersion = "3";
-      };
       git = {
-        paging = [
+        diffRenderers = [
           {
             colorArg = "always";
-            pager = "delta --dark --paging=never";
+            command = "delta --dark --paging=never";
           }
         ];
         parseEmoji = true;
       };
-      os = {
-        disableStartupPopups = true;
-      }
-      // lib.optionalAttrs (config.oix.defaults.editor != null) {
+      os = lib.optionalAttrs (config.oix.defaults.editor != null) {
         editPreset = config.oix.defaults.editor;
       };
+      gui = {
+        expandFocusedSidePanel = true;
+        nerdFontsVersion = "3";
+        showRandomTip = false;
+      };
+      disableStartupPopups = true;
+      update.days = 0;
     };
   };
 }
