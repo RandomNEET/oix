@@ -20,14 +20,6 @@
           desc = "Save file";
         };
       }
-      {
-        mode = "x";
-        key = "jk";
-        action = "<Esc>";
-        options = {
-          desc = "Exit visual mode";
-        };
-      }
 
       # Better up/down (handles wrapped lines unless a count is given)
       {

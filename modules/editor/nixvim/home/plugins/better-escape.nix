@@ -5,26 +5,18 @@
       default_mappings = false;
       mappings = {
         i = {
-          j = {
-            k = "<Esc>";
-            j = "<Esc>";
-          };
+          j.k = "<Esc>";
+          j.j = "<Esc>";
         };
         c = {
-          j = {
-            k = "<C-c>";
-            j = "<C-c>";
-          };
+          j.k = "<C-c>";
+          j.j = "<C-c>";
         };
         t = {
-          j = {
-            k = "<C-\\><C-n>";
-          };
+          j.k = "<C-\\><C-n>";
         };
         s = {
-          j = {
-            k = "<Esc>";
-          };
+          j.k = "<Esc>";
         };
       };
       timeout = 300;
