@@ -22,6 +22,7 @@ in
         frecency = false;
       };
     };
+
     zsh-history = {
       metadata = {
         name = "zsh-history";
@@ -34,6 +35,7 @@ in
         frecency = false;
       };
     };
+
     ssh-hosts = {
       metadata = {
         name = "ssh-hosts";
@@ -52,6 +54,7 @@ in
         mode = "execute";
       };
     };
+
     git-repos = {
       metadata = {
         name = "git-repos";
@@ -85,6 +88,7 @@ in
       };
       preview.command = "${containerEngine} container inspect '{split: :-1}' | jq -C";
     };
+
     docker-images = {
       metadata = {
         name = "docker-images";
@@ -169,6 +173,7 @@ in
           "container update"
           "container wait"
         ];
+
         docker-images = map (command: "${containerEngine} ${command}") [
           "run"
           "create"

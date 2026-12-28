@@ -36,52 +36,59 @@ let
   };
 in
 {
-  programs.television = lib.mkMerge [
-    {
-      enable = true;
-      enableBashIntegration = true;
-      enableZshIntegration = true;
-      settings = {
-        default_channel = "files";
-        ui = {
-          ui_scale = 100;
-          orientation = "landscape";
-          input_bar = {
-            position = "top";
-            border_type = "rounded";
-          };
-          results_panel = {
-            border_type = "rounded";
-          };
-          preview_panel = {
-            size = 60;
-            scrollbar = true;
-            border_type = "rounded";
+  programs = {
+    television = lib.mkMerge [
+      {
+        enable = true;
+        enableBashIntegration = true;
+        enableZshIntegration = true;
+        settings = {
+          default_channel = "files";
+          ui = {
+            ui_scale = 100;
+            orientation = "landscape";
+            input_bar = {
+              position = "top";
+              border_type = "rounded";
+            };
+            results_panel = {
+              border_type = "rounded";
+            };
+            preview_panel = {
+              size = 60;
+              scrollbar = true;
+              border_type = "rounded";
+            };
           };
         };
-      };
-    }
-    (import ./channels.nix { inherit osConfig config lib; })
-    (optionalAttrs config.programs.atuin.enable {
-      package = pkgs.symlinkJoin {
-        name = "television-without-history-keybinding-${pkgs.television.version}";
-        inherit (pkgs.television) version;
-        paths = [ pkgs.television ];
-        postBuild = ''
-          sed -i '/^bindkey .*tv-shell-history$/d' "$out/share/television/completion.zsh"
-          sed -i '/^bind -x .*tv_shell_history/d' "$out/share/television/completion.bash"
-        '';
-      };
-    })
-    (optionalAttrs themesEnabled (
-      {
-        settings.ui.theme = "stylix";
       }
-      // optionalAttrs hasNativeThemesOption {
-        themes.stylix = stylixTheme;
-      }
-    ))
-  ];
+      (import ./channels.nix { inherit osConfig config lib; })
+      (optionalAttrs config.programs.atuin.enable {
+        package = pkgs.symlinkJoin {
+          name = "television-without-history-keybinding-${pkgs.television.version}";
+          inherit (pkgs.television) version;
+          paths = [ pkgs.television ];
+          postBuild = ''
+            sed -i '/^bindkey .*tv-shell-history$/d' "$out/share/television/completion.zsh"
+            sed -i '/^bind -x .*tv_shell_history/d' "$out/share/television/completion.bash"
+          '';
+        };
+      })
+      (optionalAttrs themesEnabled (
+        {
+          settings.ui.theme = "stylix";
+        }
+        // optionalAttrs hasNativeThemesOption {
+          themes.stylix = stylixTheme;
+        }
+      ))
+    ];
+
+    nix-search-tv = {
+      enable = true;
+      enableTelevisionIntegration = true;
+    };
+  };
 
   xdg.configFile = optionalAttrs (themesEnabled && !hasNativeThemesOption) {
     "television/themes/stylix.toml".source =
