@@ -5,11 +5,27 @@
     keymaps = [
       # Essentials
       {
-        mode = "n";
+        mode = [
+          "i"
+          "n"
+          "s"
+        ];
         key = "<Esc>";
-        action = "<cmd>noh<cr>";
+        action.__raw = ''
+          function()
+            vim.cmd("noh")
+            if vim.snippet.active() then
+              vim.snippet.stop()
+            end
+            if vim.fn.mode() == "n" then
+              vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+            end
+            return "<Esc>"
+          end
+        '';
         options = {
-          desc = "Clear search highlights";
+          expr = true;
+          desc = "Escape, clear hlsearch and multicursors";
         };
       }
       {
