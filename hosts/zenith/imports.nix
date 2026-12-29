@@ -8,6 +8,7 @@
 
     ../../modules/storage/impermanence
     ../../modules/storage/fstrim
+    ../../modules/storage/smartd
 
     ../../modules/security/secure-boot
     ../../modules/security/sops

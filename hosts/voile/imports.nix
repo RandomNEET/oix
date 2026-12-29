@@ -6,6 +6,7 @@
     ../../modules/hardware/gpu
 
     ../../modules/storage/fstrim
+    ../../modules/storage/smartd
 
     ../../modules/security/sops
     ../../modules/security/gpg

@@ -39,6 +39,7 @@ in
       ++ optional (config.boot.lanzaboote.enable or false) "/var/lib/sbctl"
       ++ optional config.services.tailscale.enable "/var/lib/tailscale"
       ++ optional config.services.power-profiles-daemon.enable "/var/lib/power-profiles-daemon"
+      ++ optional config.services.smartd.enable "/var/lib/smartmontools"
       ++ optional config.virtualisation.libvirtd.enable "/var/lib/libvirt"
       ++ optional config.virtualisation.docker.enable "/var/lib/docker"
       ++ optional config.virtualisation.waydroid.enable "/var/lib/waydroid";
