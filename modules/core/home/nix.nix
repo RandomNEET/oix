@@ -11,7 +11,7 @@ in
   nix = mkIf (meta.platform == "home-manager") {
     settings = {
       extra-substituters = [
-        "https://mirrors.ustc.edu.cn/nix-channels/store?priority=30"
+        "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=30"
         "https://nix-community.cachix.org"
       ];
       extra-trusted-public-keys = [

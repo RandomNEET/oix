@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-mirror_host=mirrors.ustc.edu.cn
+mirror_host=mirrors.tuna.tsinghua.edu.cn
 
 if [ "$(id -u)" -ne 0 ]; then
 	exec sudo sh "$0" "$@"
