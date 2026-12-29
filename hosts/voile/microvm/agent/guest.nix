@@ -132,6 +132,7 @@
     };
   };
   nixpkgs = {
+    overlays = import ../../../../overlays { inherit inputs mylib; };
     config = {
       allowUnfree = true;
     };
