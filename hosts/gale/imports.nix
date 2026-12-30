@@ -65,14 +65,14 @@
     ../../modules/gaming/steam
     ../../modules/gaming/gamescope
 
-    ../../modules/misc/newsboat
-    ../../modules/misc/ttyper
-
     ../../modules/scripts/oix-init
     ../../modules/scripts/gen-diff
     ../../modules/scripts/nix-daemon-proxy
     ../../modules/scripts/snapper-list
     ../../modules/scripts/tlmc
+
+    ../../modules/extras/newsboat
+    ../../modules/extras/ttyper
 
     ../../modules/appearance/fonts
     ../../modules/appearance/themes
