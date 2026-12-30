@@ -75,18 +75,10 @@ in
     settings = {
       allowed-users = [ username ];
     };
-    extraOptions = ''
-      !include ${config.sops.secrets."nix/access-tokens".path}
-    '';
   };
 
   sops = {
     secrets = {
-      "nix/access-tokens" = {
-        sopsFile = ./secrets.yaml;
-        mode = "0440";
-        group = "wheel";
-      };
       "users/root/password" = {
         sopsFile = ./secrets.yaml;
         neededForUsers = true;

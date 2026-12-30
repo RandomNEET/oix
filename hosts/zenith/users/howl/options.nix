@@ -108,23 +108,6 @@ rec {
         };
       };
     };
-    mcp = {
-      servers = {
-        context7 = {
-          command = lib.getExe pkgs.context7-mcp;
-          env.CONTEXT7_API_KEY = {
-            file = "${config.xdg.configHome}/sops-nix/secrets/mcp/context7";
-          };
-        };
-        github = {
-          command = lib.getExe pkgs.github-mcp-server;
-          args = [ "stdio" ];
-          env.GITHUB_PERSONAL_ACCESS_TOKEN = {
-            file = "${config.xdg.configHome}/sops-nix/secrets/mcp/github";
-          };
-        };
-      };
-    };
     qutebrowser = {
       quickmarks = {
         hp = "https://homepage.defnothowl.com/";
@@ -336,8 +319,6 @@ rec {
       "ssh/voile".sopsFile = ./secrets.yaml;
       "ssh/voile-syncer".sopsFile = ./secrets.yaml;
       "ssh/pi".sopsFile = ./secrets.yaml;
-      "mcp/context7".sopsFile = ./secrets.yaml;
-      "mcp/github".sopsFile = ./secrets.yaml;
       "email/RandomNEET/password".sopsFile = ./secrets.yaml;
       "email/mbsync".sopsFile = ./secrets.yaml;
     };
