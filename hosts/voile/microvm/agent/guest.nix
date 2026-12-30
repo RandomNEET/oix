@@ -146,6 +146,10 @@
     };
   };
   nix = {
+    gc = {
+      automatic = true;
+      dates = "daily";
+    };
     settings = {
       experimental-features = [
         "nix-command"
