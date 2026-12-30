@@ -59,10 +59,9 @@ rec {
           identitiesOnly = true;
         };
         voile-agent = {
-          hostname = "127.0.0.1";
+          hostname = "voile.local";
           port = 2200;
           user = "howl";
-          proxyJump = "voile";
           identityFile = "${config.xdg.configHome}/sops-nix/secrets/ssh/voile";
           HostKeyAlias = "voile-agent";
         };

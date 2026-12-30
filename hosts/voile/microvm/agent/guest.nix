@@ -1,9 +1,11 @@
 {
   inputs,
+  lib,
   options,
   pkgs,
   mylib,
   meta,
+  moshRange,
   ...
 }:
 {
@@ -50,6 +52,11 @@
     zsh = {
       enable = true;
     };
+    mosh = {
+      enable = true;
+      openFirewall = false;
+      withUtempter = true;
+    };
   };
   services = {
     openssh = {
@@ -93,7 +100,7 @@
 
   users = {
     mutableUsers = false;
-    # 授权公钥在运行时通过宿主机只读共享提供
+    # Load authorized keys from a read-only host share at runtime
     allowNoPasswordLogin = true;
     users = {
       howl = {
@@ -117,12 +124,13 @@
   networking = {
     hostName = meta.hostname;
     proxy = {
-      # 通过 QEMU 用户态网络访问宿主机的回环代理
+      # Reach the host loopback proxy through QEMU user networking
       default = "http://10.0.2.2:9998";
       noProxy = "localhost,127.0.0.1,::1,10.0.2.2";
     };
     firewall = {
       enable = true;
+      allowedUDPPortRanges = [ moshRange ];
     };
     useDHCP = false;
   };
@@ -184,18 +192,30 @@
         size = 8192;
       }
     ];
+    # Restrict external access to LAN and Tailscale in the host firewall
     forwardPorts = [
       {
         from = "host";
         host = {
-          address = "127.0.0.1";
+          address = "0.0.0.0";
           port = 2200;
         };
         guest = {
           port = 22;
         };
       }
-    ];
+    ]
+    ++ map (port: {
+      from = "host";
+      proto = "udp";
+      host = {
+        address = "0.0.0.0";
+        inherit port;
+      };
+      guest = {
+        inherit port;
+      };
+    }) (lib.range moshRange.from moshRange.to);
     shares = [
       {
         proto = "virtiofs";
@@ -223,7 +243,7 @@
     ];
     qemu = {
       serialConsole = false;
-      # 恢复控制台仅通过宿主机上的 MicroVM 状态目录访问
+      # Access the recovery console only through the MicroVM state directory on the host
       extraArgs = [
         "-chardev"
         "socket,id=console,path=console.sock,server=on,wait=off"

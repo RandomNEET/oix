@@ -1,9 +1,16 @@
 {
   inputs,
   config,
+  lib,
   pkgs,
   ...
 }:
+let
+  moshRange = {
+    from = 61001;
+    to = 61010;
+  };
+in
 {
   microvm.vms = {
     agent = {
@@ -17,7 +24,7 @@
         ];
         system = "x86_64-linux";
         specialArgs = {
-          inherit inputs;
+          inherit inputs moshRange;
           mylib = import ../../../../lib { inherit (inputs.nixpkgs) lib; };
           meta = import ../../meta.nix // {
             hostname = "voile-agent";
@@ -56,6 +63,14 @@
           } /run/voile-agent-ssh/authorized_keys
         '';
       };
+    };
+  };
+  networking = {
+    firewall = {
+      interfaces = lib.genAttrs [ "eno1" "wlo1" config.services.tailscale.interfaceName ] (_: {
+        allowedTCPPorts = [ 2200 ];
+        allowedUDPPortRanges = [ moshRange ];
+      });
     };
   };
 }
