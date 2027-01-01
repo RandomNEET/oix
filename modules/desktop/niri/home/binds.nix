@@ -268,19 +268,21 @@ in
   "Mod+Shift+Ctrl+K"."move-column-to-monitor-up" = { };
   "Mod+Shift+Ctrl+L"."move-column-to-monitor-right" = { };
 
-  "Mod+Page_Down"."focus-workspace-down" = { };
-  "Mod+Page_Up"."focus-workspace-up" = { };
   "Mod+U"."focus-workspace-down" = { };
   "Mod+I"."focus-workspace-up" = { };
-  "Mod+Ctrl+Page_Down"."move-column-to-workspace-down" = { };
-  "Mod+Ctrl+Page_Up"."move-column-to-workspace-up" = { };
+  "Mod+Shift+U"."move-workspace-down" = { };
+  "Mod+Shift+I"."move-workspace-up" = { };
   "Mod+Ctrl+U"."move-column-to-workspace-down" = { };
   "Mod+Ctrl+I"."move-column-to-workspace-up" = { };
 
+  "Mod+Page_Down"."focus-workspace-down" = { };
+  "Mod+Page_Up"."focus-workspace-up" = { };
   "Mod+Shift+Page_Down"."move-workspace-down" = { };
   "Mod+Shift+Page_Up"."move-workspace-up" = { };
-  "Mod+Shift+U"."move-workspace-down" = { };
-  "Mod+Shift+I"."move-workspace-up" = { };
+  "Mod+Ctrl+Page_Down"."move-column-to-workspace-down" = { };
+  "Mod+Ctrl+Page_Up"."move-column-to-workspace-up" = { };
+  "Mod+Ctrl+Shift+Page_Down"."move-column-to-new-workspace-below" = { };
+  "Mod+Ctrl+Shift+Page_Up"."move-column-to-new-workspace-above" = { };
 
   "Mod+WheelScrollDown" = {
     "focus-workspace-down" = { };
