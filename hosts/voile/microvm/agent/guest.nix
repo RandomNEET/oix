@@ -36,6 +36,8 @@
     ../../../../modules/ai/opencode
     ../../../../modules/ai/pi-coding-agent
 
+    ../../../../modules/extras/herdr
+
     ../../../../modules/appearance/themes
   ];
 
