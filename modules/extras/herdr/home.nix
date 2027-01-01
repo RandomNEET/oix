@@ -45,4 +45,14 @@
       mutableSettings = true;
     };
   };
+
+  home.shellAliases = {
+    hr = "herdr";
+    hrs = "herdr --session";
+    hra = "herdr session attach";
+    hrl = "herdr session list";
+    hrwl = "herdr workspace list";
+    hral = "herdr agent list";
+    hrst = "herdr status";
+  };
 }
