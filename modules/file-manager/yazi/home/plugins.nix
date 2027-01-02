@@ -13,8 +13,9 @@ in
     with pkgs.yaziPlugins;
     {
       inherit
-        chmod
         piper
+        chmod
+        rsync
         mediainfo
         smart-filter
         toggle-pane
@@ -212,6 +213,12 @@ in
           run = "plugin chmod";
           desc = "Chmod on selected files";
         }
+        # rsync
+        {
+          on = "R";
+          run = "plugin rsync";
+          desc = "Copy files using rsync";
+        }
         # bookmarks
         {
           on = [ "M" ];
@@ -316,6 +323,8 @@ in
   extraPackages =
     with pkgs;
     [
+      # rsync
+      rsync
       # mediainfo
       mediainfo
     ]
