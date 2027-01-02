@@ -4,10 +4,6 @@
     enable = true;
     mutableSettings = true;
     settings = {
-      onboarding = false;
-      update.version_check = false;
-      remote.manage_ssh_config = false;
-
       keys = {
         prefix = "ctrl+a";
         detach = "prefix+d";
@@ -33,6 +29,10 @@
         pane_gaps = false;
         show_agent_labels_on_pane_borders = true;
       };
+
+      onboarding = false;
+      update.version_check = false;
+      remote.manage_ssh_config = false;
     };
 
     core = {
@@ -43,16 +43,25 @@
     desktop = {
       enable = true;
       mutableSettings = true;
+      settings = {
+        updates = "off";
+        telemetry = false;
+      };
     };
   };
 
   home.shellAliases = {
     hr = "herdr";
     hrs = "herdr --session";
-    hra = "herdr session attach";
-    hrl = "herdr session list";
-    hrwl = "herdr workspace list";
-    hral = "herdr agent list";
-    hrst = "herdr status";
+    hrsl = "herdr session list";
+    hrsa = "herdr session attach";
+    hrss = "herdr session stop";
+    hrsd = "herdr session delete";
+    hrsvs = "herdr server stop";
+    hrr = "herdr --remote";
+    hrma = "herdr machine add";
+    hrml = "herdr machine list";
+    hrms = "herdr machine status";
+    hrmr = "herdr machine remove";
   };
 }
