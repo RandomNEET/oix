@@ -73,6 +73,7 @@
 
     ../../modules/extras/newsboat
     ../../modules/extras/ttyper
+    ../../modules/extras/herdr
 
     ../../modules/appearance/fonts
     ../../modules/appearance/themes

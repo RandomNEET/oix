@@ -192,7 +192,6 @@ rec {
         "org.localsend.localsend_app"
         "org.qbittorrent.qBittorrent"
         "org.libreoffice.LibreOffice"
-        "org.torproject.torbrowser-launcher"
         "com.qq.QQ"
         "com.tencent.WeChat"
       ];
@@ -233,6 +232,7 @@ rec {
   home = {
     packages = with pkgs; [
       splayer-next
+      osu-lazer
     ];
   };
 

@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
 rec {
   oix = {
     defaults = {
@@ -201,7 +196,6 @@ rec {
         "org.localsend.localsend_app"
         "org.qbittorrent.qBittorrent"
         "org.libreoffice.LibreOffice"
-        "org.torproject.torbrowser-launcher"
         "com.qq.QQ"
         "com.tencent.WeChat"
       ];
