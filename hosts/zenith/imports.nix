@@ -19,6 +19,7 @@
     ../../modules/network/ssh
     ../../modules/network/mosh
     ../../modules/network/dae
+    ../../modules/network/localsend
 
     ../../modules/virtualisation/libvirtd
     ../../modules/virtualisation/podman

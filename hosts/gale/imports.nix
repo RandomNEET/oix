@@ -21,6 +21,7 @@
     ../../modules/network/mosh
     ../../modules/network/dae
     ../../modules/network/tailscale
+    ../../modules/network/localsend
 
     ../../modules/virtualisation/libvirtd
     ../../modules/virtualisation/podman

@@ -1,6 +1,5 @@
 {
   inputs,
-  config,
   lib,
   pkgs,
   meta,
@@ -64,11 +63,6 @@ in
     };
   };
   networking = {
-    firewall = {
-      allowedTCPPorts = [
-        53317 # localsend
-      ];
-    };
     hostName = meta.hostname;
   };
   nix = {

@@ -17,6 +17,7 @@
     ../../modules/network/mosh
     # ../../modules/network/dae
     ../../modules/network/tailscale
+    ../../modules/network/localsend
 
     ../../modules/virtualisation/podman
     ../../modules/virtualisation/distrobox

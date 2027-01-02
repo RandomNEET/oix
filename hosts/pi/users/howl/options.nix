@@ -180,7 +180,6 @@ rec {
     flatpak = {
       packages = [
         "com.github.tchx84.Flatseal"
-        "org.localsend.localsend_app"
         "org.qbittorrent.qBittorrent"
       ];
     };
